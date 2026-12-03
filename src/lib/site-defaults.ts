@@ -101,7 +101,7 @@ export const defaultBlocks: SiteBlock[] = [
     image_alt: "Phòng chăm sóc với đèn mổ",
   }),
   block("gioi-thieu", "heading", 0, { kicker: site.name, title: "Người dẫn đường sang Đài Loan" }),
-  block("gioi-thieu", "beat", 0, { kicker: "Định vị", title: "Không trải nhiều nước", body: "TH EDUINTERN chỉ tư vấn Đài Loan. Du học, thực tập và lao động dùng chung một bộ hiểu biết về trường, xưởng và giấy tờ.", image_url: photos.taipei, image_alt: "Đài Bắc 101 dưới trời hoàng hôn" }),
+  block("gioi-thieu", "beat", 0, { kicker: "Định vị", title: "Không trải nhiều nước", body: `${site.name} chỉ tư vấn Đài Loan. Du học, thực tập và lao động dùng chung một bộ hiểu biết về trường, xưởng và giấy tờ.`, image_url: photos.taipei, image_alt: "Đài Bắc 101 dưới trời hoàng hôn" }),
   block("gioi-thieu", "beat", 1, { kicker: "Du học", title: "Chọn trường theo học bạ", body: "Ngành, kỳ tuyển, học phí và chỗ ở được viết trước khi học viên đóng hồ sơ. Không dùng một mẫu cho mọi người.", image_url: photos.cap, image_alt: "Cận cảnh mũ tốt nghiệp" }),
   block("gioi-thieu", "beat", 2, { kicker: "Thực tập", title: "Thấy việc trước khi ký dài hạn", body: "Thực tập cho biết ca, người hướng dẫn và việc được giao. Phù hợp người muốn đứng trong doanh nghiệp Đài Loan trước.", image_url: photos.meeting, image_alt: "Hai người đang trao đổi trước máy tính" }),
   block("gioi-thieu", "beat", 3, { kicker: "Lao động", title: "Hợp đồng là căn cứ", body: "Lương, bảo hiểm, chỗ ở và ngày về phải có trên giấy. Lời hứa miệng không thay cho dòng trong hợp đồng.", image_url: photos.welder, image_alt: "Thợ hàn đang làm việc trong xưởng" }),

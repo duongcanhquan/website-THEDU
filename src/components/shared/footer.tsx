@@ -1,8 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@/lib/site";
-import { blocksFor } from "@/lib/site-defaults";
-import { listPublicBlocks } from "@/services/site-content";
 
 const links = [
   { href: "/dai-loan", label: "Đài Loan" },
@@ -14,21 +13,25 @@ const links = [
   { href: "/gioi-thieu", label: "Giới thiệu" },
 ];
 
-export async function Footer() {
-  const contact = blocksFor(await listPublicBlocks("site"), "site", "contact")[0];
-
+export function Footer() {
   return (
     <footer className="page-shell mt-auto pt-2 pb-4">
-      <div className="glass flex w-full flex-col gap-4 rounded-[1.5rem] px-4 py-5 sm:rounded-[1.75rem] sm:px-6 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="font-heading text-base font-semibold text-foreground">{contact?.title || site.name}</p>
-          <p className="mt-1 max-w-md text-sm text-muted-foreground">{contact?.body || site.description}</p>
-          {contact?.kicker ? <p className="mt-1 text-sm text-foreground">{contact.kicker}</p> : null}
-          {contact?.href ? (
-            <a className="mt-1 inline-flex min-h-11 items-center text-sm text-primary" href={`mailto:${contact.href}`}>
-              {contact.href}
+      <div className="glass flex w-full flex-col gap-6 rounded-[1.5rem] px-4 py-5 sm:rounded-[1.75rem] sm:px-6 lg:flex-row lg:items-start lg:justify-between">
+        <div className="max-w-md">
+          <Image src="/brand/logo.png" alt={site.name} width={280} height={180} className="h-20 w-auto" />
+          <p className="mt-3 text-sm text-muted-foreground">{site.description}</p>
+          <address className="mt-3 flex flex-col gap-1 text-sm text-foreground not-italic">
+            <span>{site.address}</span>
+            <a className="inline-flex min-h-11 items-center hover:underline" href={site.phoneHref}>
+              {site.phone}
             </a>
-          ) : null}
+            <a className="inline-flex min-h-11 items-center hover:underline" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+            <a className="inline-flex min-h-11 items-center hover:underline" href={site.website}>
+              {site.websiteLabel}
+            </a>
+          </address>
         </div>
         <nav aria-label="Liên kết chân trang" className="flex flex-wrap gap-x-5 gap-y-2">
           {links.map((link) => (

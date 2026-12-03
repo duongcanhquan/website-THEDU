@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 import { ContactForm } from "@/components/public/contact-form";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Ứng tuyển và liên hệ",
-  description: "Gửi hồ sơ du học, thực tập hoặc lao động tại Đài Loan. TH EDUINTERN ghi nhận và phản hồi.",
+  description: `Gửi hồ sơ du học, thực tập hoặc lao động tại Đài Loan. ${site.name} ghi nhận và phản hồi.`,
 };
 
 export default function ContactPage() {
@@ -14,8 +15,20 @@ export default function ContactPage() {
         <p className="text-sm font-semibold tracking-wide text-primary uppercase">Liên hệ</p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance text-foreground">Gửi hồ sơ để được ghi nhận</h1>
         <p className="mt-4 text-lg leading-8 text-foreground">
-          Chọn du học, thực tập hoặc lao động. Viết rõ bậc học hoặc ngành muốn làm. Hồ sơ vào danh sách của TH EDUINTERN, không gửi đi nơi khác trước khi có người phụ trách gọi lại.
+          Chọn du học, thực tập hoặc lao động. Viết rõ bậc học hoặc ngành muốn làm. Hồ sơ vào danh sách của {site.name}.
         </p>
+        <address className="mt-6 flex flex-col gap-1 text-base text-foreground not-italic">
+          <span>{site.address}</span>
+          <a className="inline-flex min-h-11 items-center text-primary hover:underline" href={site.phoneHref}>
+            {site.phone}
+          </a>
+          <a className="inline-flex min-h-11 items-center text-primary hover:underline" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <a className="inline-flex min-h-11 items-center text-primary hover:underline" href={site.website}>
+            {site.websiteLabel}
+          </a>
+        </address>
       </header>
       <div className="glass rounded-[1.75rem] p-5 sm:p-8">
         <ContactForm />

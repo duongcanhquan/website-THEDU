@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { BrandMark } from "@/components/shared/brand-mark";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -58,7 +59,10 @@ export function Navbar() {
           </SheetTrigger>
           <SheetContent side="left" className="w-72 max-w-[85vw] border-border/60">
             <SheetHeader>
-              <SheetTitle>{site.name}</SheetTitle>
+              <SheetTitle className="flex items-center gap-2">
+                <BrandMark />
+                {site.name}
+              </SheetTitle>
             </SheetHeader>
             <nav aria-label="Menu di động" className="flex flex-col gap-1 px-4">
               {links.map((link) => (
@@ -75,7 +79,8 @@ export function Navbar() {
           </SheetContent>
         </Sheet>
 
-        <Link href="/" className="shrink-0 font-heading text-base font-semibold tracking-tight whitespace-nowrap text-foreground sm:text-lg">
+        <Link href="/" className="flex shrink-0 items-center gap-2 font-heading text-sm font-semibold tracking-tight whitespace-nowrap text-foreground sm:text-base">
+          <BrandMark />
           {site.name}
         </Link>
 

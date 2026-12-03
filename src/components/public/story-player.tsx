@@ -3,6 +3,8 @@
 import { Player } from "@remotion/player";
 import { useEffect, useState } from "react";
 
+import { site } from "@/lib/site";
+
 import {
   CompanyFilm,
   COMPANY_DURATION,
@@ -27,7 +29,7 @@ const films = {
   study: { component: StudyFilm, durationInFrames: STUDY_DURATION, label: "Lộ trình du học Đài Loan" },
   intern: { component: InternFilm, durationInFrames: INTERN_DURATION, label: "Lộ trình thực tập Đài Loan" },
   work: { component: WorkFilm, durationInFrames: WORK_DURATION, label: "Lộ trình lao động Đài Loan" },
-  company: { component: CompanyFilm, durationInFrames: COMPANY_DURATION, label: "Câu chuyện TH EDUINTERN" },
+  company: { component: CompanyFilm, durationInFrames: COMPANY_DURATION, label: `Câu chuyện ${site.name}` },
 } as const;
 
 export function StoryPlayer({ film }: { film: keyof typeof films }) {

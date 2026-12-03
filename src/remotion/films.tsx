@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AbsoluteFill, Sequence } from "remotion";
 
 import { photos } from "@/components/public/photos";
+import { site } from "@/lib/site";
 import { Shot } from "@/remotion/shot";
 
 const SCENE = 120;
@@ -153,7 +154,7 @@ export function CompanyFilm() {
   return (
     <Film>
       <Sequence durationInFrames={SCENE}>
-        <Shot src={photos.skyline} kicker="TH EDUINTERN" title="Chỉ làm việc với Đài Loan" line="Một nước. Ba hướng: du học, thực tập, lao động." tint="rgba(124,45,18,0.72)" />
+        <Shot src={photos.skyline} kicker={site.name} title="Chỉ làm việc với Đài Loan" line="Một nước. Ba hướng: du học, thực tập, lao động." tint="rgba(124,45,18,0.72)" />
       </Sequence>
       <Sequence from={SCENE} durationInFrames={SCENE}>
         <Shot src={photos.books} kicker="Du học" title="Chọn trường trước khi đóng tiền" line="Ngành, học phí, chỗ ở và mốc tiếng Hoa được ghi trước." tint="rgba(3,105,161,0.82)" />

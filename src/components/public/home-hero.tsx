@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { MotionSlides, SlideControls, useSlideShow, type MotionSlide } from "@/components/public/motion-slides";
 import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/lib/site";
 import { cn } from "cn";
 
 export function HomeHero({ slides }: { slides: MotionSlide[] }) {
@@ -25,7 +26,7 @@ export function HomeHero({ slides }: { slides: MotionSlide[] }) {
       <div className="p-3 sm:p-4 lg:absolute lg:right-auto lg:bottom-8 lg:left-8 lg:w-[min(34rem,44%)] lg:p-0">
         <div className="caption-glass rounded-[1.5rem] p-5 sm:rounded-[1.75rem] lg:p-8">
           <span className="block h-1.5 w-14 rounded-full bg-amber-400" />
-          <p className="mt-4 text-sm font-semibold tracking-wide text-sky-800 uppercase">TH EDUINTERN · {current?.label}</p>
+          <p className="mt-4 text-sm font-semibold tracking-wide text-sky-800 uppercase">{site.name} · {current?.label}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl xl:text-5xl">
             Du học, thực tập và lao động tại Đài Loan
           </h1>
@@ -37,7 +38,7 @@ export function HomeHero({ slides }: { slides: MotionSlide[] }) {
               Khám phá Đài Loan
             </Link>
             <Link href="/gioi-thieu" className={cn(buttonVariants({ variant: "outline" }), "h-11 bg-white/80 px-5")}>
-              Về TH EDUINTERN
+              Về {site.name}
             </Link>
           </div>
         </div>

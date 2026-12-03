@@ -11,7 +11,7 @@ import { cn } from "cn";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
-  description: "TH EDUINTERN tư vấn du học, thực tập và lao động tại Đài Loan.",
+  description: `${site.name} tư vấn du học, thực tập và lao động tại Đài Loan.`,
   openGraph: {
     title: `Giới thiệu | ${site.name}`,
     description: site.description,

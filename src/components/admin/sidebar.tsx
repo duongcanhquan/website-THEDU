@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { navForRole } from "@/components/admin/nav";
+import { BrandMark } from "@/components/shared/brand-mark";
 import { signOut } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -91,8 +92,8 @@ export function AdminSidebar({ user }: { user: UserSession }) {
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-16 flex-col border-r border-border/60 bg-sidebar md:flex lg:w-64">
       <div className="flex h-16 items-center border-b border-border/60 px-3 lg:px-5">
-        <Link href="/admin" className="font-heading text-base font-semibold text-foreground">
-          <span className="lg:hidden">TH</span>
+        <Link href="/admin" className="flex items-center gap-2 font-heading text-base font-semibold text-foreground">
+          <BrandMark className="size-8" />
           <span className="hidden lg:inline">{site.name}</span>
         </Link>
       </div>

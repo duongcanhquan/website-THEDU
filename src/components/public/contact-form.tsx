@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { submitApplicationAction } from "@/actions/applications";
 import { Button } from "@/components/ui/button";
+import { site } from "@/lib/site";
 import { applicationTracks } from "@/lib/validations/application";
 
 const fieldClass =
@@ -17,7 +18,7 @@ export function ContactForm() {
   if (received) {
     return (
       <p className="text-base leading-8 text-foreground">
-        Đã ghi nhận hồ sơ. TH EDUINTERN sẽ liên hệ theo số điện thoại hoặc email vừa gửi.
+        Đã ghi nhận hồ sơ. {site.name} sẽ liên hệ theo số điện thoại hoặc email vừa gửi.
       </p>
     );
   }
