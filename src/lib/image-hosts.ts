@@ -10,7 +10,10 @@ export function allowedImageHosts(): string[] {
   return hosts;
 }
 
+const localImage = /^\/(path|taiwan|brand|news)\/[\w.-]+$/;
+
 export function isAllowedImageUrl(value: string): boolean {
+  if (localImage.test(value)) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && allowedImageHosts().includes(url.hostname);

@@ -12,10 +12,10 @@ type PageBannerProps = {
 };
 
 const companions: MotionSlide[] = [
-  { src: photos.coffee, alt: "Sách và tách cà phê trên bàn", label: "Bàn học" },
-  { src: photos.aisle, alt: "Người đang tìm sách trong thư viện", label: "Thư viện" },
-  { src: photos.grads, alt: "Sinh viên tốt nghiệp tại một thành phố châu Á", label: "Tốt nghiệp" },
-  { src: photos.stethoscope, alt: "Ống nghe đặt cạnh máy tính", label: "Chăm sóc" },
+  { src: photos.market, alt: "Quầy trà sữa trân châu tại chợ đêm Đài Bắc", label: "Chợ đêm" },
+  { src: photos.dining, alt: "Phòng ăn nhà hàng, bàn đã đặt đĩa và ly", label: "Nhà hàng" },
+  { src: photos.welder, alt: "Người đội mũ hàn, đang hàn kim loại", label: "Xưởng" },
+  { src: photos.care, alt: "Người trẻ ngồi trò chuyện với một cụ bà", label: "Người già" },
 ];
 
 function buildSlides(image: string, alt: string, title: string, slides?: MotionSlide[]) {

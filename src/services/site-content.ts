@@ -95,6 +95,31 @@ export async function deleteSiteBlock(id: string): Promise<{ ok: true } | { ok: 
   return { ok: true };
 }
 
+export async function importPageDefaults(page: SitePage): Promise<{ ok: true; count: number } | { ok: false; error: string }> {
+  const access = await requireStaffAction();
+  if (!access.ok) return access;
+  const supabase = await createClient();
+  const { count, error: countError } = await supabase.from("site_blocks").select("id", { count: "exact", head: true }).eq("page", page);
+  if (countError) return { ok: false, error: "Chưa có bảng nội dung. Hãy chạy migration 004 trên Supabase." };
+  if ((count ?? 0) > 0) return { ok: false, error: "Trang này đã có nội dung. Sửa hoặc thêm từng mục." };
+  const rows = defaultBlocks
+    .filter((block) => block.page === page)
+    .map((block) => ({
+      page: block.page,
+      slot: block.slot,
+      kicker: block.kicker,
+      title: block.title,
+      body: block.body,
+      image_url: block.image_url,
+      image_alt: block.image_alt,
+      href: block.href,
+      sort_order: block.sort_order,
+    }));
+  const { error } = await supabase.from("site_blocks").insert(rows);
+  if (error) return { ok: false, error: "Không nạp được nội dung trang này" };
+  return { ok: true, count: rows.length };
+}
+
 export async function importDefaultBlocks(): Promise<{ ok: true; count: number } | { ok: false; error: string }> {
   const access = await requireStaffAction();
   if (!access.ok) return access;

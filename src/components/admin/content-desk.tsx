@@ -4,11 +4,12 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { deleteSiteBlockAction, importDefaultBlocksAction, saveSiteBlockAction } from "@/actions/site-content";
+import { deleteSiteBlockAction, importDefaultBlocksAction, importPageDefaultsAction, saveSiteBlockAction } from "@/actions/site-content";
 import { DeleteRowButton } from "@/components/admin/delete-row-button";
 import { Field, ThumbnailField, controlClass } from "@/components/admin/field";
 import { DataTable } from "@/components/shared/data-table";
 import { Button } from "@/components/ui/button";
+import { defaultBlocks } from "@/lib/site-defaults";
 import { pageCatalog, pageLabel, slotLabel, slotsFor } from "@/lib/site-catalog";
 import type { SiteBlockFormInput } from "@/lib/validations/site-content";
 import type { MediaAsset, SiteBlock, SitePage } from "@/types/site-content";
@@ -32,7 +33,8 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
   const [page, setPage] = useState<SitePage>("home");
   const [draft, setDraft] = useState<SiteBlockFormInput>(blank("home", 0));
   const [pending, startTransition] = useTransition();
-  const visible = blocks.filter((block) => block.page === page);
+  const stored = blocks.filter((block) => block.page === page);
+  const visible = stored.length > 0 ? stored : defaultBlocks.filter((block) => block.page === page);
 
   function choose(next: SitePage) {
     setPage(next);
@@ -108,7 +110,9 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
         searchPlaceholder="Tìm nội dung"
         emptyTitle={`Chưa có mục trên ${pageLabel(page)}`}
         emptyDescription="Thêm mục bên dưới. Khi một nhóm có dữ liệu, trang công khai dùng nhóm đó thay cho bản sẵn."
-        actions={(row) => (
+        actions={(row) => stored.length === 0 ? (
+          <span className="text-sm text-muted-foreground">Bản sẵn</span>
+        ) : (
           <div className="flex flex-wrap gap-2">
             <Button
               type="button"
@@ -127,7 +131,34 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
         )}
       />
 
-      <form
+      {stored.length === 0 ? (
+        <div className="rounded-xl border border-border/60 px-6 py-8">
+          <p className="font-heading text-base font-semibold">{pageLabel(page)} đang hiện bản sẵn</p>
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+            Nạp bản này để sửa chữ, đổi ảnh, thêm hoặc xóa từng mục. Ảnh mới tải lên Cloudflare R2. Ảnh có sẵn trong website vẫn dùng được.
+          </p>
+          <Button
+            type="button"
+            className="mt-4 h-11 cursor-pointer"
+            disabled={pending}
+            onClick={() => {
+              startTransition(async () => {
+                const result = await importPageDefaultsAction(page);
+                if (!result.success) {
+                  toast.error(result.error ?? "Không nạp được");
+                  return;
+                }
+                toast.success("Đã nạp trang này. Có thể sửa, xóa hoặc thêm.");
+                router.refresh();
+              });
+            }}
+          >
+            Nạp trang này để sửa
+          </Button>
+        </div>
+      ) : null}
+
+      {stored.length > 0 ? <form
         className="grid gap-4 rounded-xl border border-border/60 p-4 md:grid-cols-2"
         onSubmit={(event) => {
           event.preventDefault();
@@ -203,7 +234,7 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
             {pending ? "Đang lưu..." : "Lưu"}
           </Button>
         </div>
-      </form>
+      </form> : null}
     </div>
   );
 }

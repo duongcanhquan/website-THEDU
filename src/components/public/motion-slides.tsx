@@ -50,11 +50,12 @@ export function MotionSlides({
     <div className={cn("relative overflow-hidden", className)}>
       {slides.map((slide, slideIndex) => (
         <Image
-          key={slide.src}
+          key={`${slide.src}-${slideIndex}`}
           src={slide.src}
           alt={slideIndex === index ? slide.alt : ""}
-          width={2000}
-          height={1200}
+          fill
+          sizes="(min-width: 1024px) 80rem, 100vw"
+          quality={70}
           priority={priority && slideIndex === 0}
           className={cn(
             "absolute inset-0 h-full w-full object-cover object-[center_40%] transition-opacity duration-700",

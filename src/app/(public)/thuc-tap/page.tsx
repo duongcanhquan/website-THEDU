@@ -1,48 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { InternFilmPlayer } from "@/components/public/film";
-import { PathCards, PathNotes } from "@/components/public/path-reading";
-import { PathStory } from "@/components/public/path-story";
+import { PathScreen } from "@/components/public/path-screen";
 import { buttonVariants } from "@/components/ui/button";
-import { internNotes, internPlaces, internPrograms, internSteps } from "@/lib/path-stories";
+import { blocksFor } from "@/lib/site-defaults";
+import { stepsFromBlocks } from "@/lib/path-stories";
+import { listPublicBlocks } from "@/services/site-content";
+import { Clock3, FileCheck, UserRound } from "lucide-react";
 import { cn } from "cn";
 
 export const metadata: Metadata = {
   title: "Thực tập Đài Loan",
-  description: "Vì sao nên thực tập tại Đài Loan, giấy thực tập khác hợp đồng ra sao, rồi các hướng làm và địa điểm.",
+  description: "Thực tập khác hợp đồng lao động, chỗ làm ở khách sạn, xưởng hoặc chăm sóc, rồi chỗ ở và ngày về.",
 };
 
-export default function InternshipPage() {
+export default async function InternshipPage() {
+  const blocks = await listPublicBlocks("thuc-tap");
+  const heading = blocksFor(blocks, "thuc-tap", "heading")[0];
+
   return (
     <main className="page-shell flex flex-col gap-8 py-3 sm:py-4">
-      <header className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-amber-800 uppercase">Thực tập</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Thử việc thật trước khi ký hợp đồng dài hạn</h1>
-        <p className="mt-4 text-lg leading-8 text-foreground">
-          Một kỳ trong doanh nghiệp cho bạn biết giờ làm, người hướng dẫn và việc được giao. Giấy thực tập không phải hợp đồng lao động.
-        </p>
-      </header>
-      <div className="path-intern flex flex-col gap-8 rounded-[1.75rem] px-3 py-6 sm:px-6 lg:px-8">
-        <PathNotes notes={internNotes} />
-        <PathCards
-          title="Ba hướng thực tập"
-          intro="Chọn một hướng. Lời mời chưa có tên công ty và giờ làm thì chưa phải một chỗ thực tập."
-          cards={internPrograms}
-        />
-        <PathCards
-          title="Chỗ làm nằm ở đâu"
-          intro="Chỗ làm là địa chỉ ghi trong thư nhận, không phải địa chỉ trên ảnh."
-          cards={internPlaces}
-        />
-        <InternFilmPlayer />
-        <a href="#lo-trinh-thuc-tap" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--path)]">
-          Xem giấy tờ của một kỳ
-        </a>
-        <div id="lo-trinh-thuc-tap">
-          <PathStory steps={internSteps} label="Lộ trình thực tập Đài Loan" />
-        </div>
-      </div>
+      <PathScreen
+        wash="path-intern"
+        kicker={heading?.kicker || "Thực tập"}
+        title={heading?.title || "Làm thử khi còn đi học, giấy thực tập không phải hợp đồng"}
+        cards={blocksFor(blocks, "thuc-tap", "card")}
+        steps={stepsFromBlocks(blocksFor(blocks, "thuc-tap", "beat"))}
+        icons={[Clock3, UserRound, FileCheck]}
+      />
       <div className="glass rounded-[1.75rem] p-6">
         <p className="max-w-2xl text-base leading-8 text-foreground">
           Một chỗ thực tập cần có tên công ty, giờ làm và người hướng dẫn. Việc làm dài hạn nằm ở trang lao động.

@@ -2,50 +2,33 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { WorkFilmPlayer } from "@/components/public/film";
-import { PathCards, PathNotes } from "@/components/public/path-reading";
-import { PathStory } from "@/components/public/path-story";
+import { PathScreen } from "@/components/public/path-screen";
 import { photoForPlace } from "@/components/public/photos";
-import { workNotes, workPlaces, workPrograms, workSteps } from "@/lib/path-stories";
+import { blocksFor } from "@/lib/site-defaults";
+import { stepsFromBlocks } from "@/lib/path-stories";
+import { listPublicBlocks } from "@/services/site-content";
 import { listOpenJobs } from "@/services/jobs";
+import { Banknote, CalendarCheck, HardHat } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Lao động Đài Loan",
-  description: "Vì sao đi làm tại Đài Loan, hợp đồng cần ghi những gì, rồi ngành nghề và địa điểm.",
+  description: "Hợp đồng ghi lương, giờ làm, bảo hiểm, chỗ ở, thời hạn và ngày về, rồi từng nhóm việc.",
 };
 
 export default async function JobsPage() {
-  const jobs = await listOpenJobs();
+  const [jobs, blocks] = await Promise.all([listOpenJobs(), listPublicBlocks("viec-lam")]);
+  const heading = blocksFor(blocks, "viec-lam", "heading")[0];
 
   return (
     <main className="page-shell flex flex-col gap-8 py-3 sm:py-4">
-      <header className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-teal-800 uppercase">Lao động</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Đi làm khi hợp đồng đã ghi rõ lương, ca và ngày về</h1>
-        <p className="mt-4 text-lg leading-8 text-foreground">
-          Việc thường gặp ở xưởng, điện tử, thực phẩm hoặc chăm sóc. Bạn đọc được lương trên hợp đồng trước khi bay.
-        </p>
-      </header>
-      <div className="path-work flex flex-col gap-8 rounded-[1.75rem] px-3 py-6 sm:px-6 lg:px-8">
-        <PathNotes notes={workNotes} />
-        <PathCards
-          title="Bốn nhóm việc"
-          intro="Đơn tuyển ngành nào thì hồ sơ phải đúng ngành đó."
-          cards={workPrograms}
-        />
-        <PathCards
-          title="Ba vùng việc làm"
-          intro="Xưởng thường nằm ở khu công nghiệp. Hãy đọc địa chỉ trên đơn trước khi nhận."
-          cards={workPlaces}
-        />
-        <WorkFilmPlayer />
-        <a href="#lo-trinh-lao-dong" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--path)]">
-          Xem điều kiện trước khi ký
-        </a>
-        <div id="lo-trinh-lao-dong">
-          <PathStory steps={workSteps} label="Lộ trình lao động Đài Loan" />
-        </div>
-      </div>
+      <PathScreen
+        wash="path-work"
+        kicker={heading?.kicker || "Lao động"}
+        title={heading?.title || "Đi làm khi giấy đã ghi lương, ca, chỗ ở và ngày về"}
+        cards={blocksFor(blocks, "viec-lam", "card")}
+        steps={stepsFromBlocks(blocksFor(blocks, "viec-lam", "beat"))}
+        icons={[Banknote, HardHat, CalendarCheck]}
+      />
       {jobs.length === 0 ? (
         <p className="glass mt-6 rounded-3xl px-5 py-4 text-base leading-7 text-foreground">Chưa có đơn đang mở. Đơn sẽ hiện ở đây khi đã có lương, giờ làm và địa chỉ.</p>
       ) : (

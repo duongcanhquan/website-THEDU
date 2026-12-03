@@ -15,274 +15,320 @@ export type PathNote = {
   title: string;
   text: string;
   points: string[];
+  image: string;
+  alt: string;
 };
 
 export type PathCard = {
   title: string;
   text: string;
+  image: string;
+  alt: string;
 };
 
-export const studySteps: PathStep[] = [
+export const studyOpen: PathStep[] = [
   {
-    id: "study-record",
-    kicker: "Học bạ",
-    title: "Trường xét học bạ và tiếng Hoa",
-    text: "Trường xem điểm và khả năng nghe giảng. Tiếng chưa đủ thì học khóa Hoa ngữ trước, chưa vào ngành.",
-    points: ["Bảng điểm và bằng tốt nghiệp", "Trình độ tiếng Hoa hiện có", "Ngành gần với môn đã học"],
-    image: photos.writing,
-    alt: "Bàn tay đang viết trên giấy",
+    id: "study-taipei",
+    kicker: "Đài Bắc",
+    title: "Học ở Đài Loan vì gần Việt Nam",
+    text: "Có chuyến bay thẳng. Bạn sống và học bằng tiếng Hoa. Ba nơi hay chọn là Đài Bắc, Đài Trung và Cao Hùng. Tiền nhà mỗi nơi một mức, Đài Bắc thường cao hơn.",
+    points: ["Bay thẳng, về nhà không xa", "Đài Bắc, Đài Trung hoặc Cao Hùng", "Hỏi tiền nhà trước khi chọn trường"],
+    image: photos.taipei,
+    alt: "Đài Bắc 101 dưới trời hoàng hôn",
   },
   {
-    id: "study-cost",
-    kicker: "Chi phí",
-    title: "Học phí, tiền nhà và tiền sinh hoạt tính riêng",
-    text: "Đừng gộp thành một số. Học phí theo trường. Tiền nhà là khoản khác. Ăn, đi lại, bảo hiểm và sách là khoản thứ ba.",
-    points: ["Học phí theo từng kỳ", "Ký túc xá hoặc nhà thuê", "Ăn uống, đi lại, bảo hiểm, sách"],
+    id: "study-market",
+    kicker: "Chợ đêm",
+    title: "Tiếng Hoa là tiếng bạn gọi món",
+    text: "Ngoài giờ học, bạn dùng tiếng này để gọi món, hỏi đường và đi tàu. Nghe được ngoài chợ thì mới theo được bài trên lớp.",
+    points: ["Bảng giá và thực đơn bằng tiếng Hoa", "Gọi món là bài nghe nói mỗi tối", "Tiếng trên lớp và tiếng ngoài đường là một"],
+    image: photos.market,
+    alt: "Quầy trà sữa trân châu tại chợ đêm Đài Bắc, giá ghi bằng tiếng Hoa",
+  },
+  {
+    id: "study-listen",
+    kicker: "Khóa tiếng",
+    title: "Khóa tiếng Hoa dạy nghe, nói, đọc, viết",
+    text: "Khóa này học theo tuần và có bài kiểm tra. Học phí khóa tiếng nộp riêng, không gộp vào học phí ngành. Nghe được giảng viên nói thì mới vào cao đẳng nghề hoặc đại học.",
+    points: ["Nghe, nói, đọc, viết", "Có bài kiểm tra", "Học phí khóa tiếng là một khoản riêng"],
     image: photos.learner,
-    alt: "Sinh viên châu Á đang học trên máy tính",
+    alt: "Bạn trẻ đeo tai nghe, ngồi học trước máy tính",
+  },
+];
+
+export const studyLevels: PathStep[] = [
+  {
+    id: "study-shop",
+    kicker: "Cao đẳng nghề",
+    title: "Nghề học bằng cách đứng trong xưởng",
+    text: "Cao đẳng nghề dành nhiều giờ cho hàn, đứng máy và thực hành hơn là ngồi nghe giảng. Ngắn hơn đại học. Bằng nghề không thay bằng đại học.",
+    points: ["Thực hành nhiều hơn lý thuyết", "Cơ khí, điện, bếp hoặc chăm sóc", "Hỏi xưởng nằm ở trường hay ở công ty"],
+    image: photos.welder,
+    alt: "Người đội mũ hàn, đang hàn kim loại trong xưởng",
+  },
+  {
+    id: "study-board",
+    kicker: "Điện tử",
+    title: "Ngành điện tử là lắp và kiểm tra bảng mạch",
+    text: "Bạn ngồi một chỗ, lắp và kiểm tra từng linh kiện trên bảng mạch. Chỗ thực hành có thể ở trường hoặc ở công ty nhận học viên.",
+    points: ["Làm trên bảng mạch, không chỉ trên sách", "Một vị trí, một thao tác", "Hỏi địa chỉ xưởng thực hành"],
+    image: photos.circuit,
+    alt: "Bàn tay sửa bảng mạch điện tử",
+  },
+  {
+    id: "study-cap",
+    kicker: "Đại học",
+    title: "Có mũ tốt nghiệp chưa có việc làm",
+    text: "Đại học dài hơn cao đẳng nghề, cần học bạ khá và tiếng Hoa vững hơn. Nhận bằng là xong việc học. Muốn đi làm thì phải có hợp đồng riêng.",
+    points: ["Cần học bạ và tiếng Hoa", "Dài hơn khóa nghề", "Bằng tốt nghiệp không phải hợp đồng"],
+    image: photos.cap,
+    alt: "Người đội mũ tốt nghiệp, phía sau là bạn cùng khóa",
+  },
+];
+
+export const studyClose: PathStep[] = [
+  {
+    id: "study-rent",
+    kicker: "Tiền nhà",
+    title: "Tiền nhà không nằm trong học phí",
+    text: "Bạn có thể ở ký túc xá, phòng chung hoặc nhà thuê. Học phí theo kỳ của trường. Ăn, tàu xe, bảo hiểm và sách là khoản sinh hoạt. Ba khoản này viết trên ba giấy.",
+    points: ["Học phí theo từng kỳ", "Tiền nhà: ký túc xá, phòng chung hoặc nhà thuê", "Ăn uống, đi lại, bảo hiểm, sách"],
+    image: photos.dorm,
+    alt: "Phòng giường tầng, chăn gối xếp trên đệm",
   },
   {
     id: "study-file",
     kicker: "Hồ sơ",
-    title: "Đủ hồ sơ rồi mới mua vé",
-    text: "Thiếu một giấy là có thể trượt kỳ nhập học. Chỉ mua vé khi đã có giấy nhập học và visa.",
-    points: ["Đơn, học bạ, hộ chiếu, ảnh", "Kỳ mùa thu hoặc mùa xuân", "Bay sau khi trường nhận hồ sơ"],
-    image: photos.cap,
-    alt: "Cận cảnh mũ tốt nghiệp",
+    title: "Ký và mua vé khi trường đã nhận hồ sơ",
+    text: "Hồ sơ gồm đơn, học bạ, hộ chiếu và ảnh. Thiếu một giấy có thể trượt kỳ mùa thu hoặc kỳ mùa xuân. Chỉ mua vé khi đã có giấy nhập học và visa.",
+    points: ["Đơn, học bạ, hộ chiếu, ảnh", "Kỳ mùa thu hoặc mùa xuân", "Bay sau giấy nhập học và visa"],
+    image: photos.sign,
+    alt: "Người cầm bút ký lên tờ giấy",
+  },
+  {
+    id: "study-city",
+    kicker: "Nơi học",
+    title: "Chọn thành phố rồi hãy hỏi tiền nhà",
+    text: "Đài Bắc có nhiều trung tâm tiếng Hoa, tiền nhà cao hơn. Đài Trung nằm giữa đảo, gần cả trường lẫn xưởng. Cao Hùng là thành phố cảng phía nam. Mỗi thành phố một mức tiền nhà.",
+    points: ["Đài Bắc: nhiều chỗ học tiếng", "Đài Trung: gần trường và xưởng", "Cao Hùng: cảng và xưởng phía nam"],
+    image: photos.skyline,
+    alt: "Đài Bắc 101 giữa các tòa nhà",
   },
 ];
 
-export const internSteps: PathStep[] = [
+export const studyStory = [...studyOpen, ...studyLevels, ...studyClose];
+
+export const internOpen: PathStep[] = [
   {
-    id: "intern-who",
-    kicker: "Đối tượng",
-    title: "Thực tập dành cho người đang học",
-    text: "Dành cho sinh viên còn đang đi học. Bạn đã ra trường thì xem mục lao động, vì đó là hợp đồng làm việc.",
-    points: ["Còn đi học thì làm theo trường", "Muốn thử việc trước khi ký dài hạn", "Đã ra trường thì chuyển sang hợp đồng"],
-    image: photos.portrait,
-    alt: "Chân dung sinh viên châu Á",
+    id: "intern-student",
+    kicker: "Đang đi học",
+    title: "Thực tập dành cho người chưa tốt nghiệp",
+    text: "Còn đi học thì cần giấy xác nhận của trường. Đã nhận bằng rồi thì xem trang lao động, vì lúc đó là hợp đồng làm việc, không còn là giấy thực tập.",
+    points: ["Còn đi học thì có giấy của trường", "Thư của công ty ghi việc và thời hạn", "Đã ra trường thì chuyển sang hợp đồng"],
+    image: photos.learner,
+    alt: "Bạn trẻ đeo tai nghe, ngồi học trước máy tính",
   },
   {
-    id: "intern-shift",
-    kicker: "Ca làm",
-    title: "Phải có ca làm và người hướng dẫn",
-    text: "Một chỗ thực tập chỉ tính khi đã có tên công ty, địa chỉ, giờ làm và người hướng dẫn.",
-    points: ["Tên công ty và thành phố", "Giờ làm và ngày nghỉ", "Việc được giao trong tuần đầu"],
-    image: photos.circuit,
-    alt: "Đôi tay lắp bảng mạch điện tử",
-  },
-  {
-    id: "intern-paper",
-    kicker: "Giấy tờ",
+    id: "intern-letter",
+    kicker: "Thư nhận",
     title: "Giấy thực tập không phải hợp đồng lao động",
-    text: "Thư nhận của công ty, giấy của trường, bảo hiểm và chỗ ở phải ghi đúng tên bạn. Thiếu một trong các giấy đó thì chưa đi.",
-    points: ["Thư nhận ghi việc và thời hạn", "Trường xác nhận nếu bạn còn học", "Bảo hiểm và chỗ ở đúng kỳ thực tập"],
-    image: photos.laptop,
-    alt: "Bàn tay chỉ vào màn hình máy tính",
+    text: "Trên thư nhận phải có tên công ty, việc bạn làm, giờ làm, người hướng dẫn và thời hạn. Bảo hiểm và chỗ ở ghi đúng tên bạn. Thiếu một dòng thì chưa đi.",
+    points: ["Tên công ty và việc được giao", "Giờ làm và người hướng dẫn", "Bảo hiểm, chỗ ở, thời hạn"],
+    image: photos.sign,
+    alt: "Người cầm bút ký lên tờ giấy",
+  },
+  {
+    id: "intern-dining",
+    kicker: "Nhà hàng",
+    title: "Phục vụ bàn hoặc phụ bếp trong nhà hàng",
+    text: "Việc tuần đầu có thể là bưng món, dọn bàn hoặc phụ bếp. Thư nhận ghi một tên khách sạn: Marriott, Palais de Chine, Capella Taipei, InterContinental Taipei, hoặc Farglory Hotel ở Hoa Liên.",
+    points: ["Bưng món, dọn bàn hoặc phụ bếp", "Ca và người hướng dẫn ghi trong thư", "Tên khách sạn phải đúng thư nhận"],
+    image: photos.dining,
+    alt: "Phòng ăn nhà hàng, bàn đã đặt đĩa và ly",
+  },
+];
+
+export const internPlacesStory: PathStep[] = [
+  {
+    id: "intern-room",
+    kicker: "Buồng phòng",
+    title: "Dọn phòng là trải giường và thay khăn",
+    text: "Bạn thay ga, kiểm tra phòng trước giờ khách vào. Ca làm và tên người đứng cùng ca phải có trong thư nhận.",
+    points: ["Thay ga, xếp khăn, kiểm tra phòng", "Làm theo ca đã ghi", "Có người hướng dẫn cùng ca"],
+    image: photos.room,
+    alt: "Phòng khách sạn, giường đã trải và khăn xếp trên giường",
+  },
+  {
+    id: "intern-weld",
+    kicker: "Xưởng",
+    title: "Xưởng thì đội mũ hàn và làm theo ca",
+    text: "Bạn mặc đồ bảo hộ, làm ca sáng hoặc ca đêm. Thư nhận ghi tên xưởng, giờ ca và người hướng dẫn. Ca không đổi bằng lời nói.",
+    points: ["Mũ hàn, găng, đồ bảo hộ", "Ca sáng hoặc ca đêm ghi trên thư", "Tên xưởng đúng với thư nhận"],
+    image: photos.welder,
+    alt: "Người đội mũ hàn, đang hàn kim loại trong xưởng",
+  },
+  {
+    id: "intern-care",
+    kicker: "Người già",
+    title: "Chăm người già là nói chuyện và ở cạnh",
+    text: "Việc này là trò chuyện, đỡ đi, nhắc giờ ăn. Bạn phải nghe được tiếng Hoa. Khám sức khỏe trước khi nhận. Đây không phải việc đứng máy hàn.",
+    points: ["Nói chuyện, đỡ đi, nhắc sinh hoạt", "Nghe được chỉ dẫn bằng tiếng Hoa", "Khám sức khỏe trước khi nhận"],
+    image: photos.care,
+    alt: "Người trẻ ngồi trò chuyện và nắm tay một cụ bà",
+  },
+];
+
+export const internClose: PathStep[] = [
+  {
+    id: "intern-address",
+    kicker: "Địa chỉ",
+    title: "Đọc số nhà và quận trên thư nhận",
+    text: "Nhiều xưởng nằm ở Đào Viên và khu công nghiệp, không nằm dưới Đài Bắc 101. Thư nhận phải có tên đường, quận và đường từ chỗ ở đến cổng.",
+    points: ["Đọc số nhà và quận", "Đào Viên không phải trung tâm Đài Bắc", "Hỏi đường từ phòng ở đến cổng"],
+    image: photos.sign,
+    alt: "Người cầm bút ký lên tờ giấy",
+  },
+  {
+    id: "intern-bed",
+    kicker: "Chỗ ở",
+    title: "Giấy phải ghi ai trả tiền phòng",
+    text: "Bạn có thể ở ký túc xá, nhà công ty hoặc nhà thuê. Nếu tiền phòng trừ vào trợ cấp, số đó phải có trong thư. Trợ cấp khác nhau theo ngành, không có một mức cho mọi người.",
+    points: ["Ký túc xá, nhà công ty hoặc nhà thuê", "Tiền phòng là một dòng riêng", "Trợ cấp theo ngành"],
+    image: photos.dorm,
+    alt: "Phòng giường tầng, chăn gối xếp trên đệm",
   },
   {
     id: "intern-after",
-    kicker: "Sau kỳ",
-    title: "Muốn ở lại thì phải có hợp đồng mới",
-    text: "Lời hứa trong kỳ thực tập không phải gia hạn. Muốn ở lại làm, cần hợp đồng mới ghi lương và ngày về.",
-    points: ["Có nhận xét cuối kỳ", "Hợp đồng ghi lương và ngày về nước", "Không gia hạn bằng tin nhắn"],
-    image: photos.hands,
-    alt: "Các bàn tay của một nhóm làm việc",
+    kicker: "Hết kỳ",
+    title: "Hết kỳ thực tập chưa phải được nhận vào làm",
+    text: "Hết kỳ thì có nhận xét của người hướng dẫn. Muốn ở lại làm thì ký hợp đồng mới, có lương, bảo hiểm và ngày về. Tin nhắn không phải gia hạn.",
+    points: ["Có nhận xét cuối kỳ", "Hợp đồng mới ghi lương và ngày về", "Không gia hạn bằng tin nhắn"],
+    image: photos.cap,
+    alt: "Người đội mũ tốt nghiệp, phía sau là bạn cùng khóa",
   },
 ];
 
-export const workSteps: PathStep[] = [
+export const internStory = [...internOpen, ...internPlacesStory, ...internClose];
+
+export const workOpen: PathStep[] = [
   {
-    id: "work-contract",
-    kicker: "Hợp đồng",
-    title: "Đọc đủ các mục trong hợp đồng rồi mới ký",
-    text: "Trước khi ký, hợp đồng phải ghi lương, giờ làm, bảo hiểm, chỗ ở, thời hạn và ngày về nước. Thiếu mục nào thì chưa ký.",
-    points: ["Lương và phụ cấp", "Giờ làm, tăng ca, ngày nghỉ", "Ai đóng bảo hiểm", "Tiền nhà có bị trừ vào lương không", "Thời hạn hợp đồng và ngày về"],
+    id: "work-city",
+    kicker: "Đài Loan",
+    title: "Đi làm khi hợp đồng đã có tên việc và ngày về",
+    text: "Việc thường gặp là xưởng, điện tử, bếp và chăm người già. Lương nằm trong hợp đồng. Hồ sơ không đúng việc thì không tự chuyển chỗ.",
+    points: ["Có tên việc trên hợp đồng", "Có ngày về nước", "Một hồ sơ cho một việc"],
     image: photos.skyline,
     alt: "Đài Bắc 101 giữa các tòa nhà",
   },
   {
-    id: "work-health",
-    kicker: "Điều kiện",
-    title: "Khám sức khỏe đúng công việc đang nộp",
-    text: "Khỏe để đứng máy chưa chắc đủ điều kiện để chăm sóc người bệnh. Khám theo đúng yêu cầu của việc đang nộp.",
-    points: ["Khám theo đơn, không khám chung chung", "Tuổi và kinh nghiệm đúng ngành", "Cần tiếng Hoa nếu việc phải nói chuyện"],
-    image: photos.ward,
-    alt: "Phòng chăm sóc với đèn mổ",
-  },
-  {
-    id: "work-match",
-    kicker: "Hồ sơ",
-    title: "Một bộ hồ sơ cho một đơn tuyển",
-    text: "Hồ sơ nộp cho đúng công việc đó. Không đủ điều kiện thì không tự chuyển sang xưởng khác.",
-    points: ["Kinh nghiệm đúng việc đang tuyển", "Hộ chiếu còn hạn suốt thời gian hợp đồng", "Giấy khám đúng tên người đi"],
-    image: photos.aisle,
-    alt: "Người đang tìm sách trong thư viện",
-  },
-  {
-    id: "work-day",
-    kicker: "Ngày đi",
-    title: "Biết ai đón và ngày nào về",
-    text: "Trước khi bay, bạn cần biết sân bay, người đón, địa chỉ ở và số của người phụ trách ca. Trước khi hết hạn, cần rõ ngày về và cách trả nhà.",
-    points: ["Người đón và địa chỉ nhà", "Cách nhận lương", "Ngày về nước"],
-    image: photos.bulbs,
-    alt: "Dãy kệ sách và đèn treo",
-  },
-];
-
-export const studyNotes: PathNote[] = [
-  {
-    kicker: "Vì sao Đài Loan",
-    title: "Gần Việt Nam, tiếng Hoa dùng mỗi ngày",
-    text: "Bay thẳng, về nhà không xa. Tiếng Hoa có ở lớp, ở chợ và trên tàu điện. Trường nghề học gắn với xưởng.",
-    points: ["Đường bay ngắn, dễ về thăm nhà", "Vừa học vừa dùng tiếng ngoài đời", "Nghề học gắn với việc làm"],
-  },
-  {
-    kicker: "Hệ thống học",
-    title: "Học tiếng Hoa trước, chọn ngành sau",
-    text: "Người mới vào trung tâm Hoa ngữ, đạt mức tiếng yêu cầu, rồi mới chọn cao đẳng hoặc đại học. Mỗi năm có hai kỳ nhập học: mùa thu và mùa xuân.",
-    points: ["Khóa tiếng Hoa là bước đầu", "Mỗi bậc học một bộ hồ sơ", "Tiếng đo bằng TOCFL hoặc chuẩn của trường"],
-  },
-  {
-    kicker: "Hiệu quả",
-    title: "Nghe được bài giảng, bằng gắn với việc làm",
-    text: "Hết khóa tiếng, bạn ngồi nghe giảng được. Hết bằng nghề, bạn đã tập trong xưởng hoặc bệnh viện. Tốt nghiệp chưa có nghĩa là đã có hợp đồng lao động.",
-    points: ["Có mốc tiếng rõ ràng", "Bằng nghề khác bằng học thuật", "Học phí, nhà ở và sinh hoạt tính riêng"],
-  },
-];
-
-export const studyPrograms: PathCard[] = [
-  {
-    title: "Khóa Hoa ngữ",
-    text: "Dành cho người chưa đủ tiếng để vào ngành. Học theo tuần, có mốc kiểm tra, rồi mới chọn trường.",
-  },
-  {
-    title: "Cao đẳng và đại học nghề",
-    text: "Học cơ khí, điện tử, chăm sóc hoặc dịch vụ. Phần lớn thời gian là thực hành.",
-  },
-  {
-    title: "Đại học",
-    text: "Chương trình dài hơn. Cần học bạ khá và tiếng Hoa vững hơn khóa nghề.",
-  },
-];
-
-export const studyPlaces: PathCard[] = [
-  {
-    title: "Đài Bắc",
-    text: "Nhiều trường và trung tâm Hoa ngữ. Đi lại bằng tàu điện thuận tiện. Tiền nhà cao hơn các thành phố khác.",
-  },
-  {
-    title: "Đài Trung",
-    text: "Nằm giữa đảo, gần cả trường và khu xưởng. Hợp nếu bạn muốn học xong rồi làm gần trường.",
-  },
-  {
-    title: "Cao Hùng",
-    text: "Thành phố cảng phía nam. Có trường, có xưởng và nhiều việc làm theo ca.",
-  },
-];
-
-export const internNotes: PathNote[] = [
-  {
-    kicker: "Vì sao thực tập",
-    title: "Một kỳ ngắn để biết mình có hợp việc không",
-    text: "Trong kỳ thực tập, bạn thấy giờ làm, người hướng dẫn và việc của tuần đầu. Nếu chưa hợp, còn kịp đổi hướng. Hợp đồng lao động ký nhầm thì khó rút.",
-    points: ["Biết tên công ty nhận", "Có người hướng dẫn cụ thể", "Biết mình hợp kiểu việc nào"],
-  },
-  {
-    kicker: "Trong kỳ",
-    title: "Giấy thực tập khác hợp đồng lao động",
-    text: "Công ty gửi thư nhận thực tập. Trường xác nhận nếu bạn còn đang học. Bạn đã tốt nghiệp thì chuyển sang hợp đồng lao động.",
-    points: ["Thư nhận ghi việc và thời hạn", "Trường xác nhận còn đi học", "Bảo hiểm và chỗ ở đúng tên bạn"],
-  },
-  {
-    kicker: "Hiệu quả",
-    title: "Cuối kỳ có nhận xét của người hướng dẫn",
-    text: "Muốn ở lại thì viết hợp đồng mới, có lương, bảo hiểm và ngày về. Tin nhắn không thay cho gia hạn. Trợ cấp thực tập khác nhau theo ngành, không có một mức cho mọi người.",
-    points: ["Việc tuần đầu được ghi rõ", "Trợ cấp tùy ngành, không một mức chung", "Ở lại thì phải có hợp đồng"],
-  },
-];
-
-export const internPrograms: PathCard[] = [
-  {
-    title: "Nhà hàng và khách sạn",
-    text: "Làm phục vụ, bếp hoặc buồng phòng. Các khách sạn đang hợp tác gồm Marriott, Palais de Chine, Capella Taipei, InterContinental Taipei và Farglory Hotel ở Hoa Liên.",
-  },
-  {
-    title: "Xưởng và kỹ thuật",
-    text: "Làm theo ca, có đồ bảo hộ và quy trình rõ. Người hướng dẫn làm cùng ca với bạn.",
-  },
-  {
-    title: "Chăm sóc",
-    text: "Ca thường dài hơn xưởng. Cần tiếng Hoa để nói với người được chăm, và khám sức khỏe trước khi nhận.",
-  },
-];
-
-export const internPlaces: PathCard[] = [
-  {
-    title: "Làm đúng địa chỉ trong thư nhận",
-    text: "Bạn làm ở thành phố ghi trong thư mời, không phải thành phố trên ảnh minh họa.",
-  },
-  {
-    title: "Đào Viên và vành đai xưởng",
-    text: "Nhiều xưởng ở gần sân bay và khu công nghiệp, không nằm ở trung tâm Đài Bắc.",
-  },
-  {
-    title: "Chỗ ở trong kỳ",
-    text: "Có thể ở ký túc xá, nhà công ty hoặc nhà thuê. Ai trả tiền nhà phải được ghi trong thư nhận.",
-  },
-];
-
-export const workNotes: PathNote[] = [
-  {
-    kicker: "Vì sao Đài Loan",
-    title: "Việc làm phải ghi rõ tên, giờ và lương",
-    text: "Các nhóm việc thường gặp là xưởng, điện tử, thực phẩm và chăm sóc. Có chuyến bay thẳng về Việt Nam. Lương phải có trong hợp đồng. Nếu hồ sơ không đúng việc thì không chuyển sang xưởng khác.",
-    points: ["Tên việc được ghi rõ", "Biết ngày nào về nước", "Chỉ nhận khi hồ sơ đúng đơn"],
-  },
-  {
+    id: "work-sign",
     kicker: "Hợp đồng",
-    title: "Ký khi hợp đồng đã ghi đủ các mục chính",
-    text: "Cần có lương, giờ làm, bảo hiểm, chỗ ở, thời hạn và ngày về. Hợp đồng phải nói rõ ai đóng bảo hiểm. Tiền nhà là một mục riêng, không trộn vào lương.",
-    points: ["Lương ghi trên giấy", "Biết ai đóng bảo hiểm", "Biết tiền nhà có bị trừ vào lương không"],
+    title: "Ký sau khi giấy đã ghi lương, ca, bảo hiểm và ngày về",
+    text: "Trước khi ký, đọc sáu chỗ: lương, giờ làm, ai đóng bảo hiểm, chỗ ở, thời hạn và ngày về nước. Tiền nhà viết riêng, không trộn vào lương.",
+    points: ["Lương, giờ làm, bảo hiểm", "Chỗ ở, thời hạn, ngày về", "Một người ký một bộ, đúng một việc"],
+    image: photos.sign,
+    alt: "Người cầm bút ký lên tờ giấy",
   },
   {
-    kicker: "Hiệu quả",
-    title: "Có người đón và có ngày về",
-    text: "Trước giờ bay, bạn đã biết sân bay, người đón, địa chỉ ở và số của người phụ trách ca. Lương nhận phải đúng như hợp đồng đã ký.",
-    points: ["Có người đón và địa chỉ nhà", "Lương đúng với hợp đồng", "Ngày về được chốt, không để đến tuần cuối"],
+    id: "work-room",
+    kicker: "Chỗ ở",
+    title: "Hỏi phòng ở trước khi nhận lương trên giấy",
+    text: "Hợp đồng nói bạn ở phòng công ty, phòng chung hay nhà thuê, và tiền phòng có bị trừ vào lương không. Biết địa chỉ phòng trước ngày bay.",
+    points: ["Phòng công ty, phòng chung hoặc nhà thuê", "Tiền phòng là một dòng riêng", "Có địa chỉ trước khi bay"],
+    image: photos.dorm,
+    alt: "Phòng giường tầng, chăn gối xếp trên đệm",
   },
 ];
 
-export const workPrograms: PathCard[] = [
+export const workJobs: PathStep[] = [
   {
-    title: "Cơ khí và xưởng",
-    text: "Đứng máy, mặc đồ bảo hộ, làm ca sáng hoặc ca đêm. Khám sức khỏe theo đúng yêu cầu của việc này.",
+    id: "work-weld",
+    kicker: "Xưởng cơ khí",
+    title: "Xưởng cơ khí: mũ hàn, ca sáng hoặc ca đêm",
+    text: "Hợp đồng ghi tên xưởng, ca và lương trước khi bạn ký. Đồ bảo hộ theo xưởng đó.",
+    points: ["Ca ghi trên hợp đồng", "Mũ hàn và đồ bảo hộ", "Tên xưởng đúng giấy đã ký"],
+    image: photos.welder,
+    alt: "Người đội mũ hàn, đang hàn kim loại trong xưởng",
   },
   {
-    title: "Điện tử",
-    text: "Thao tác nhỏ trong nhà máy. Làm đúng vị trí đã nhận, không tự đổi sang vị trí khác.",
+    id: "work-board",
+    kicker: "Điện tử",
+    title: "Điện tử: ngồi một chỗ, lắp đúng bảng mạch",
+    text: "Bạn làm đúng vị trí đã nhận, không tự sang chuyền khác. Ca và lương vẫn nằm trên hợp đồng.",
+    points: ["Một vị trí đã ghi trong hợp đồng", "Lắp hoặc kiểm tra bảng mạch", "Không tự đổi chuyền"],
+    image: photos.circuit,
+    alt: "Bàn tay sửa bảng mạch điện tử",
   },
   {
-    title: "Thực phẩm",
-    text: "Làm trong khu lạnh hoặc khu nóng, có quy định vệ sinh và đồ bảo hộ riêng.",
+    id: "work-kitchen",
+    kicker: "Bếp",
+    title: "Việc bếp là sơ chế và nấu, có tạp dề",
+    text: "Bạn giữ vệ sinh, mặc tạp dề. Ca bếp và giấy khám khác ca đứng máy hàn. Hỏi ca trước khi nhận.",
+    points: ["Sơ chế, nấu, giữ vệ sinh", "Ca có thể khác ca xưởng", "Giấy khám đúng việc bếp"],
+    image: photos.kitchen,
+    alt: "Người đứng bếp, đang thái rau trên thớt",
   },
   {
-    title: "Chăm sóc",
-    text: "Việc chính là nói chuyện và chăm người bệnh hoặc người già. Cần tiếng Hoa và sức khỏe phù hợp. Đây là việc chăm sóc, không phải việc nhà máy.",
+    id: "work-care",
+    kicker: "Người già",
+    title: "Chăm người già là nói chuyện, không phải đứng máy",
+    text: "Bạn trò chuyện, đỡ đi, nhắc sinh hoạt. Cần nghe và nói tiếng Hoa, khám sức khỏe đúng việc này. Hồ sơ đang nộp cho xưởng thì không nhận việc chăm sóc.",
+    points: ["Nói chuyện, đỡ đi, nhắc ăn uống", "Cần tiếng Hoa", "Một bộ hồ sơ riêng, không dùng hồ sơ xưởng"],
+    image: photos.care,
+    alt: "Người trẻ ngồi trò chuyện và nắm tay một cụ bà",
   },
 ];
 
-export const workPlaces: PathCard[] = [
+export const workClose: PathStep[] = [
   {
-    title: "Đào Viên",
-    text: "Gần sân bay và khu công nghiệp. Nhiều người mới sang bắt đầu làm ở khu này.",
+    id: "work-fly",
+    kicker: "Ngày bay",
+    title: "Trước giờ bay, biết ai đón và phòng nằm ở đâu",
+    text: "Bạn cần tên người đón, địa chỉ phòng và số của người phụ trách ca. Lương nhận đúng như trang đã ký.",
+    points: ["Tên người đón", "Địa chỉ phòng ở", "Số người phụ trách ca"],
+    image: photos.taipei,
+    alt: "Đài Bắc 101 dưới trời hoàng hôn",
   },
   {
-    title: "Đài Trung",
-    text: "Nhiều xưởng ở giữa đảo. Tiền nhà và đường đi làm được ghi trong đơn của công ty đó.",
-  },
-  {
-    title: "Cao Hùng",
-    text: "Thành phố cảng phía nam. Nên đọc giờ ca, chỗ ở và đường ra sân bay trước khi nhận lời.",
+    id: "work-return",
+    kicker: "Ngày về",
+    title: "Trả phòng và về nước đúng ngày trong hợp đồng",
+    text: "Hợp đồng ghi ngày về và cách trả chìa khóa. Không đợi đến tuần cuối mới hỏi.",
+    points: ["Ngày về có trên hợp đồng", "Biết cách trả phòng", "Không chờ nói miệng phút chót"],
+    image: photos.room,
+    alt: "Phòng khách sạn, giường đã trải và khăn xếp trên giường",
   },
 ];
+
+export const workStory = [...workOpen, ...workJobs, ...workClose];
+
+export function stepsFromBlocks(
+  blocks: { id: string; kicker: string; title: string; body: string; image_url: string; image_alt: string }[],
+): PathStep[] {
+  return blocks.flatMap((block) => {
+    if (!block.image_url) return [];
+    const lines = block.body.split("\n").map((line) => line.trim()).filter(Boolean);
+    const points = lines.filter((line) => line.startsWith("- ")).map((line) => line.slice(2));
+    const text = lines.filter((line) => !line.startsWith("- ")).join(" ");
+    return [{
+      id: block.id,
+      kicker: block.kicker || block.title,
+      title: block.title,
+      text,
+      points,
+      image: block.image_url,
+      alt: block.image_alt || block.title,
+    }];
+  });
+}
+
+export function openingLine(text: string): string {
+  const sentence = text.split(/(?<=\.)\s/)[0] ?? text;
+  return sentence.length > 120 ? `${sentence.slice(0, 117)}…` : sentence;
+}
+
+export function chaptersOf(steps: PathStep[], size = 3): PathStep[][] {
+  const groups: PathStep[][] = [];
+  for (let index = 0; index < steps.length; index += size) groups.push(steps.slice(index, index + size));
+  return groups;
+}

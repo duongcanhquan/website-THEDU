@@ -35,7 +35,7 @@ const starterNews: PostRecord[] = [
     slug: "cao-dang-bach-khoa",
     excerpt: "Ngày 17/8/2026 hai bên tổ chức hội thảo thực tập Đài Loan. Tháng 11, công ty đăng ảnh lễ 20/11 tại trường.",
     content:
-      "<p>Ngày 17/8/2026, Trường Cao đẳng Bách Khoa và Công ty TNHH TH EDUINTERNS tổ chức hội thảo giới thiệu thực tập tại Đài Loan. Bà Lê Thị Thanh Huyền trình bày chương trình. Sinh viên hỏi vị trí, kỹ năng và việc cần chuẩn bị.</p><p>Ngày 16/11/2026, công ty cảm ơn Ban Giám hiệu đã ghi nhận sự đồng hành. Ảnh là lễ kỷ niệm 20/11 của trường, chụp ngày 14/11/2026.</p>",
+      "<p>Ngày 17/8/2026, Trường Cao đẳng Bách Khoa và Công ty TNHH TH EDUINTERNS tổ chức hội thảo giới thiệu thực tập tại Đài Loan. Bà Lê Thị Thanh Huyền trình bày chương trình. Sinh viên hỏi vị trí, kỹ năng và việc cần chuẩn bị.</p><p>Ngày 16/11/2026, công ty cảm ơn Ban Giám hiệu đã ghi nhận sự đồng hành. Lễ kỷ niệm 20/11 của trường diễn ra ngày 14/11/2026.</p>",
     thumbnail_url: "/news/bach-khoa.jpg",
     status: "published",
     published_at: "2026-11-16T12:53:00.000Z",
@@ -71,7 +71,7 @@ const starterNews: PostRecord[] = [
     slug: "ky-ket-dai-hoc-lam-nghiep",
     excerpt: "Ngày 1/11/2026, TH EDUINTERNS ký hợp tác với Trường Đại học Lâm nghiệp cho thực tập tại Đài Loan và Singapore.",
     content:
-      "<p>Ngày 1/11/2026, TH EDUINTERNS ký thỏa thuận hợp tác với Trường Đại học Lâm nghiệp. Ảnh lễ ký có phông của trường và logo công ty.</p><p>Thỏa thuận mở thực tập tại Đài Loan và Singapore để sinh viên làm đúng ngành, rèn tiếng và có kinh nghiệm. Bài chưa ghi số chỗ hay mức trợ cấp.</p>",
+      "<p>Ngày 1/11/2026, TH EDUINTERNS ký thỏa thuận hợp tác với Trường Đại học Lâm nghiệp. Lễ ký dùng phông của trường và logo công ty.</p><p>Thỏa thuận mở thực tập tại Đài Loan và Singapore để sinh viên làm đúng ngành, rèn tiếng và có kinh nghiệm. Bài chưa ghi số chỗ hay mức trợ cấp.</p>",
     thumbnail_url: "/news/vnuf.jpg",
     status: "published",
     published_at: "2026-11-01T10:00:00.000Z",
@@ -83,7 +83,7 @@ const starterNews: PostRecord[] = [
     slug: "dai-hoc-thanh-do-job4do",
     excerpt: "Ngày 23/8/2025, Đại học Thành Đô ký biên bản hợp tác với TH EDUINTERNS tại ngày hội việc làm Job4Do.",
     content:
-      "<p>Ngày 23/8/2025, Trường Đại học Thành Đô ký biên bản ghi nhớ với Công ty TNHH TH EDUINTERNS trong Ngày hội việc làm Job4Do.</p><p>Hợp tác dành cho sinh viên du lịch và khách sạn, với thực tập tại khách sạn và nhà hàng ở Đài Loan hoặc Singapore. Ảnh là buổi trao đổi tại ngày hội.</p>",
+      "<p>Ngày 23/8/2025, Trường Đại học Thành Đô ký biên bản ghi nhớ với Công ty TNHH TH EDUINTERNS trong Ngày hội việc làm Job4Do.</p><p>Hợp tác dành cho sinh viên du lịch và khách sạn, với thực tập tại khách sạn và nhà hàng ở Đài Loan hoặc Singapore. Hai bên trao đổi ngay tại ngày hội.</p>",
     thumbnail_url: "/news/thanhdo.jpg",
     status: "published",
     published_at: "2025-08-23T02:00:00.000Z",
@@ -95,7 +95,7 @@ const starterNews: PostRecord[] = [
     slug: "palais-de-chine-va-farglory",
     excerpt: "Tháng 9/2026, TH EDUINTERNS giới thiệu Palais de Chine tại Đài Bắc và Farglory Hotel tại Hoa Liên.",
     content:
-      "<p>Ngày 18/9/2026, TH EDUINTERNS giới thiệu Palais de Chine Hotel Taipei, thuộc LDC Hotels &amp; Resorts, khoảng 286 phòng. Sinh viên có thể thực tập ở nhà hàng, tiệc, buồng phòng hoặc bộ phận vận hành. Nhà hàng Le Palais trong khách sạn giữ 3 sao Michelin năm 2026, năm thứ chín liên tiếp.</p><p>Ngày 10/9/2026, công ty giới thiệu Farglory Hotel Hualien, khách sạn 5 sao ở Hoa Liên, phía đông Đài Loan. Việc thực tập ở nhà hàng, buồng phòng hoặc bộ phận giải trí. Ảnh trong bài là Đài Bắc, không phải Hoa Liên.</p>",
+      "<p>Ngày 18/9/2026, TH EDUINTERNS giới thiệu Palais de Chine Hotel Taipei, thuộc LDC Hotels &amp; Resorts, khoảng 286 phòng. Sinh viên có thể thực tập ở nhà hàng, tiệc, buồng phòng hoặc bộ phận vận hành. Nhà hàng Le Palais trong khách sạn giữ 3 sao Michelin năm 2026, năm thứ chín liên tiếp.</p><p>Ngày 10/9/2026, công ty giới thiệu Farglory Hotel Hualien, khách sạn 5 sao ở Hoa Liên, phía đông Đài Loan. Việc thực tập ở nhà hàng, buồng phòng hoặc bộ phận giải trí. Hình minh họa của bài là Đài Bắc 101. Farglory Hotel nằm ở Hoa Liên, không phải tòa tháp này.</p>",
     thumbnail_url: "https://images.unsplash.com/photo-1621584728858-616080e4bd01?auto=format&fit=crop&w=1600&q=85",
     status: "published",
     published_at: "2026-09-18T10:00:00.000Z",

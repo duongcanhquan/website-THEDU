@@ -34,7 +34,7 @@ export default async function NewsPage() {
               >
                 <div className="relative">
                   <Image
-                    src={post.thumbnail_url || photos.coffee}
+                    src={post.thumbnail_url || photos.skyline}
                     alt={post.title}
                     width={1200}
                     height={800}

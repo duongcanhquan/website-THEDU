@@ -3,8 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
+import { sitePages } from "@/types/site-content";
 import { siteBlockFormSchema } from "@/lib/validations/site-content";
-import { deleteSiteBlock, importDefaultBlocks, saveSiteBlock } from "@/services/site-content";
+import { deleteSiteBlock, importDefaultBlocks, importPageDefaults, saveSiteBlock } from "@/services/site-content";
 import type { ActionResult } from "@/types/action";
 
 function refreshSite() {
@@ -28,6 +29,15 @@ export async function deleteSiteBlockAction(id: string): Promise<ActionResult<{ 
   if (!result.ok) return { success: false, error: result.error };
   refreshSite();
   return { success: true, data: { id: parsed.data } };
+}
+
+export async function importPageDefaultsAction(page: string): Promise<ActionResult<{ count: number }>> {
+  const parsed = z.enum(sitePages).safeParse(page);
+  if (!parsed.success) return { success: false, error: "Không tìm thấy trang" };
+  const result = await importPageDefaults(parsed.data);
+  if (!result.ok) return { success: false, error: result.error };
+  refreshSite();
+  return { success: true, data: { count: result.count } };
 }
 
 export async function importDefaultBlocksAction(): Promise<ActionResult<{ count: number }>> {

@@ -1,70 +1,72 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 
-import { LifeFilmPlayer, TaiwanFilmPlayer } from "@/components/public/film";
-import { PathStory } from "@/components/public/path-story";
-import { buttonVariants } from "@/components/ui/button";
+import { FrameFilmPlayer } from "@/components/public/film";
+import { IslandStory } from "@/components/public/island-story";
 import { blocksFor } from "@/lib/site-defaults";
+import { openingLine } from "@/lib/path-stories";
 import { listPublicBlocks } from "@/services/site-content";
-import { cn } from "cn";
+
+const filmTints = ["rgba(8,47,73,0.75)", "rgba(3,105,161,0.78)", "rgba(180,83,9,0.76)", "rgba(15,118,110,0.78)"];
 
 export const metadata: Metadata = {
   title: "Đài Loan",
-  description: "Đất nước, thành phố, du học, thực tập và lao động tại Đài Loan.",
+  description: "Đất nước, con người, văn hóa và các dân tộc của Đài Loan.",
 };
 
 export default async function TaiwanPage() {
   const blocks = await listPublicBlocks("dai-loan");
   const heading = blocksFor(blocks, "dai-loan", "heading")[0];
   const beats = blocksFor(blocks, "dai-loan", "beat");
-  const steps = beats.map((beat) => ({
-    id: beat.id,
-    kicker: beat.kicker,
-    title: beat.title,
-    text: beat.body,
-    image: beat.image_url,
-    alt: beat.image_alt || beat.title,
-  }));
-  const middle = Math.ceil(steps.length / 2);
+  const steps = beats.flatMap((beat) =>
+    beat.image_url
+      ? [{
+          id: beat.id,
+          kicker: beat.kicker,
+          title: beat.title,
+          text: beat.body,
+          image: beat.image_url,
+          alt: beat.image_alt || beat.title,
+        }]
+      : [],
+  );
 
   return (
     <main className="page-shell flex flex-col gap-8 py-3 sm:py-4 lg:gap-12">
-      <header className="max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-primary uppercase">{heading?.kicker || "Đài Loan"}</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
-          {heading?.title || "Đất nước để học, thực tập và đi làm"}
-        </h1>
-        {heading?.body ? <p className="mt-4 text-lg leading-8 text-foreground">{heading.body}</p> : null}
+      <header className="relative isolate min-h-[48svh] overflow-hidden rounded-[1.75rem] bg-[#082f49]">
+        {steps[0] ? (
+          <Image src={steps[0].image} alt="" fill priority sizes="(min-width: 1280px) 80rem, 100vw" quality={70} className="object-cover" />
+        ) : null}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#082f49] via-[#082f49]/55 to-[#082f49]/15" />
+        <div className="relative flex min-h-[48svh] max-w-3xl flex-col justify-end p-6 text-white sm:p-10">
+          <p className="text-sm font-semibold tracking-wide text-amber-200 uppercase">{heading?.kicker || "Đài Loan"}</p>
+          <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            {heading?.title || "Hòn đảo và những dòng người"}
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-white/90">
+            {heading?.body || "Cuộn để đi từ biển đông vào phố. Núi, hồ, đồi trà, đền, đèn lồng và chợ đêm, rồi đến những người đang sống trên đảo."}
+          </p>
+          <p className="mt-6 text-sm font-semibold tracking-wide text-amber-100">{steps.length} cảnh · cuộn để đi dọc đảo</p>
+        </div>
       </header>
 
       <div className="path-island flex flex-col gap-8 rounded-[1.75rem] px-3 py-6 sm:px-6 lg:gap-12 lg:px-8">
-      <TaiwanFilmPlayer />
-      <a href="#dao-loan" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--path)]">
-        Đọc câu chuyện
-      </a>
-      <div id="dao-loan">
-        <PathStory steps={steps.slice(0, middle)} label="Đài Loan, phần đầu" />
-      </div>
-      <LifeFilmPlayer />
-      <PathStory steps={steps.slice(middle)} label="Đài Loan, phần sau" />
+        <IslandStory steps={steps} />
+        <FrameFilmPlayer
+          label={heading?.title || "Đài Loan"}
+          frames={steps.map((step, index) => ({
+            src: step.image,
+            kicker: step.kicker,
+            title: step.title,
+            line: openingLine(step.text),
+            tint: filmTints[index % filmTints.length] ?? filmTints[0],
+          }))}
+        />
       </div>
 
-      <div className="glass flex flex-col gap-4 rounded-[1.75rem] p-6 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-xl text-lg leading-8 font-medium text-foreground">
-          Du học là vào trường. Thực tập là làm thử trong doanh nghiệp. Lao động là đi làm theo hợp đồng đã ghi rõ lương và ngày về.
-        </p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/du-hoc" className={cn(buttonVariants(), "h-11 px-5")}>
-            Du học
-          </Link>
-          <Link href="/thuc-tap" className={cn(buttonVariants({ variant: "outline" }), "h-11 bg-white/80 px-5")}>
-            Thực tập
-          </Link>
-          <Link href="/viec-lam" className={cn(buttonVariants({ variant: "outline" }), "h-11 bg-white/80 px-5")}>
-            Lao động
-          </Link>
-        </div>
-      </div>
+      <p className="text-sm leading-6 text-muted-foreground">
+        Ảnh đồi trà, hồ, đường núi, đền, phố đèn, chợ đêm và lễ hội lấy từ Wikimedia Commons. Ảnh Đài Bắc 101 lấy từ Unsplash.
+      </p>
     </main>
   );
 }

@@ -17,46 +17,34 @@ export function PathsFilm() {
   return (
     <Film>
       <Sequence durationInFrames={SCENE}>
-        <Shot src={photos.cap} kicker="01 · Du học" title="Vào trường Đài Loan" line="Học tiếng Hoa, chọn ngành, nộp hồ sơ đúng kỳ." tint="rgba(3,105,161,0.82)" />
+        <Shot src={photos.learner} kicker="Du học" title="Nghe, nói, đọc, viết" line="Khóa tiếng Hoa có bài kiểm tra. Học phí khóa tiếng nộp riêng." tint="rgba(3,105,161,0.82)" />
       </Sequence>
       <Sequence from={SCENE} durationInFrames={SCENE}>
-        <Shot src={photos.bulbs} kicker="02 · Thực tập" title="Làm việc trong doanh nghiệp" line="Xưởng, văn phòng hoặc dịch vụ. Biết chỗ làm trước khi ký dài hạn." tint="rgba(14,116,144,0.82)" />
+        <Shot src={photos.dining} kicker="Thực tập" title="Phục vụ bàn hoặc dọn phòng" line="Thư nhận ghi tên khách sạn, giờ làm và người hướng dẫn." tint="rgba(14,116,144,0.82)" />
       </Sequence>
       <Sequence from={SCENE * 2} durationInFrames={SCENE}>
-        <Shot src={photos.laptop} kicker="03 · Lao động" title="Đi làm khi điều kiện đã rõ" line="Lương, chỗ ở, giờ làm và thời hạn nằm trong hợp đồng." tint="rgba(180,83,9,0.78)" />
+        <Shot src={photos.sign} kicker="Lao động" title="Ký khi giấy đã ghi đủ" line="Lương, giờ làm, bảo hiểm, chỗ ở, thời hạn và ngày về." tint="rgba(180,83,9,0.78)" />
       </Sequence>
     </Film>
   );
 }
 
-export const TAIWAN_DURATION = SCENE * 8;
+export const TAIWAN_DURATION = SCENE * 4;
 
 export function TaiwanFilm() {
   return (
     <Film>
       <Sequence durationInFrames={SCENE}>
-        <Shot src={photos.learner} kicker="Du học" title="Bắt đầu từ bàn học" line="Chọn tiếng Hoa và ngành học trước khi nộp hồ sơ." tint="rgba(8,47,73,0.82)" />
+        <Shot src={photos.skyline} kicker="Đất nước" title="Núi ở giữa, biển bốn phía" line="Đài Bắc ở mũi bắc. Cao Hùng ở mũi nam." tint="rgba(8,47,73,0.72)" />
       </Sequence>
       <Sequence from={SCENE} durationInFrames={SCENE}>
-        <Shot src={photos.circuit} kicker="Xưởng" title="Điện tử là một hướng đi làm" line="Thao tác nhỏ, ca rõ, hợp đồng ghi lương và chỗ ở." tint="rgba(30,64,175,0.62)" />
+        <Shot src={photos.taroko} kicker="Hoa Liên" title="Rừng Taroko phía đông" line="Đường xuyên đảo đi giữa vách đá và rừng thông." tint="rgba(20,83,45,0.72)" />
       </Sequence>
       <Sequence from={SCENE * 2} durationInFrames={SCENE}>
-        <Shot src={photos.cap} kicker="Tốt nghiệp" title="Có ngày nhận bằng" line="Học tiếng trước. Chọn ngành và thành phố sau." tint="rgba(14,116,144,0.78)" />
+        <Shot src={photos.lake} kicker="Hồ Nhật Nguyệt" title="Hồ giữa vòng núi" line="Quê của người Thao, ở Nam Đầu." tint="rgba(3,105,161,0.72)" />
       </Sequence>
       <Sequence from={SCENE * 3} durationInFrames={SCENE}>
-        <Shot src={photos.bulbs} kicker="Thư viện" title="Tiếng Hoa cần giờ đọc mỗi tuần" line="Một buổi tư vấn không thay cho việc học tiếng." tint="rgba(3,105,161,0.84)" />
-      </Sequence>
-      <Sequence from={SCENE * 4} durationInFrames={SCENE}>
-        <Shot src={photos.curve} kicker="Kệ sách" title="Chọn ngành gần với việc đã học" line="Học bạ và tiếng Hoa quyết định trường nào nhận." tint="rgba(15,118,110,0.76)" />
-      </Sequence>
-      <Sequence from={SCENE * 5} durationInFrames={SCENE}>
-        <Shot src={photos.hands} kicker="Nhóm" title="Thực tập có người hướng dẫn" line="Giờ làm, chỗ làm và việc tuần đầu phải được ghi rõ." tint="rgba(8,47,73,0.8)" />
-      </Sequence>
-      <Sequence from={SCENE * 6} durationInFrames={SCENE}>
-        <Shot src={photos.laptop} kicker="Hồ sơ" title="Giấy tờ đúng với từng đơn" line="Thiếu một giấy thì chưa đến ngày bay." tint="rgba(146,64,14,0.82)" />
-      </Sequence>
-      <Sequence from={SCENE * 7} durationInFrames={SCENE}>
-        <Shot src={photos.stack} kicker="Chuẩn bị" title="Ba khoản chi phí tính riêng" line="Học phí, nhà ở và sinh hoạt không gộp một số." tint="rgba(180,83,9,0.8)" />
+        <Shot src={photos.festival} kicker="Dân tộc" title="Nhiều dòng người trên một đảo" line="Lễ hội mùa màng của các dân tộc bản địa." tint="rgba(146,64,14,0.72)" />
       </Sequence>
     </Film>
   );
@@ -68,16 +56,16 @@ export function LifeFilm() {
   return (
     <Film>
       <Sequence durationInFrames={SCENE}>
-        <Shot src={photos.writing} kicker="Buổi sáng" title="Hồ sơ và bài tiếng Hoa" line="Người đi học mở ngày bằng lớp. Người đi làm mở ngày bằng ca." tint="rgba(3,105,161,0.82)" />
+        <Shot src={photos.tea} kicker="Buổi sáng" title="Sương trên đồi trà" line="Trà ô long trồng trên sườn, ngay phía trên Đài Bắc." tint="rgba(20,83,45,0.7)" />
       </Sequence>
       <Sequence from={SCENE} durationInFrames={SCENE}>
-        <Shot src={photos.coffee} kicker="Buổi học" title="Sách mở trên bàn" line="Học tiếng Hoa trước. Chọn ngành sau, khi học bạ đã rõ." tint="rgba(30,64,175,0.7)" />
+        <Shot src={photos.temple} kicker="Giữa phố" title="Đền Longshan ở Vạn Hoa" line="Mái ngói đỏ nằm giữa đường xe và nhà phố." tint="rgba(146,64,14,0.7)" />
       </Sequence>
       <Sequence from={SCENE * 2} durationInFrames={SCENE}>
-        <Shot src={photos.aisle} kicker="Buổi học" title="Tìm tài liệu trong thư viện" line="Người đi thực tập thì buổi này là ca làm tại công ty." tint="rgba(14,116,144,0.8)" />
+        <Shot src={photos.market} kicker="Buổi tối" title="Chợ đêm mở đèn" line="Trà sữa trân châu, hàng quán và người đứng ăn." tint="rgba(30,64,175,0.72)" />
       </Sequence>
       <Sequence from={SCENE * 3} durationInFrames={SCENE}>
-        <Shot src={photos.stethoscope} kicker="Cuối ca" title="Hết ca chăm sóc là hết ngày" line="Lương và ngày về phải có trong hợp đồng, không chỉ là lời hứa." tint="rgba(146,64,14,0.82)" />
+        <Shot src={photos.jiufen} kicker="Đêm" title="Đèn lồng trên phố Cửu Phần" line="Phố núi nhìn xuống biển." tint="rgba(154,52,18,0.74)" />
       </Sequence>
     </Film>
   );
@@ -85,66 +73,149 @@ export function LifeFilm() {
 
 const PATH = 90;
 
-export const STUDY_DURATION = PATH * 4;
+export type ReelFrame = { src: string; kicker: string; title: string; line: string; tint: string };
+
+export const FRAME_LENGTH = PATH;
+
+export function FrameReel({ frames }: { frames: ReelFrame[] }) {
+  return <Reel frames={frames} />;
+}
+
+function Reel({ frames }: { frames: ReelFrame[] }) {
+  return (
+    <Film>
+      {frames.map((frame, index) => (
+        <Sequence key={`${frame.title}-${index}`} from={PATH * index} durationInFrames={PATH}>
+          <Shot src={frame.src} kicker={frame.kicker} title={frame.title} line={frame.line} tint={frame.tint} />
+        </Sequence>
+      ))}
+    </Film>
+  );
+}
+
+export const STUDY_DURATION = PATH * 3;
 
 export function StudyFilm() {
   return (
-    <Film>
-      <Sequence durationInFrames={PATH}>
-        <Shot src={photos.coffee} kicker="Du học" title="Lớp tiếng Hoa là bước đầu" line="Nghe được bài giảng rồi mới vào ngành." tint="rgba(3,105,161,0.84)" />
-      </Sequence>
-      <Sequence from={PATH} durationInFrames={PATH}>
-        <Shot src={photos.aisle} kicker="Học bạ" title="Điểm và tiếng nằm trên hồ sơ" line="Chưa đủ tiếng thì học Hoa ngữ trước, không nhảy ngành." tint="rgba(14,116,144,0.8)" />
-      </Sequence>
-      <Sequence from={PATH * 2} durationInFrames={PATH}>
-        <Shot src={photos.stack} kicker="Trường" title="Mỗi ngành một chương trình" line="Tên trường và thành phố phải khớp với hồ sơ." tint="rgba(30,64,175,0.72)" />
-      </Sequence>
-      <Sequence from={PATH * 3} durationInFrames={PATH}>
-        <Shot src={photos.curve} kicker="Chi phí" title="Học phí, nhà, sinh hoạt" line="Ba khoản riêng. Không gộp thành một con số." tint="rgba(3,105,161,0.78)" />
-      </Sequence>
-    </Film>
+    <Reel
+      frames={[
+        { src: photos.taipei, kicker: "Đài Bắc", title: "Gần Việt Nam, bay thẳng", line: "Học ở Đài Bắc, Đài Trung hoặc Cao Hùng. Tiền nhà mỗi nơi một mức.", tint: "rgba(3,105,161,0.78)" },
+        { src: photos.market, kicker: "Chợ đêm", title: "Gọi món bằng tiếng Hoa", line: "Quầy trà sữa ở Đài Bắc ghi giá bằng tiếng Hoa.", tint: "rgba(30,64,175,0.74)" },
+        { src: photos.learner, kicker: "Khóa tiếng", title: "Nghe, nói, đọc, viết", line: "Có bài kiểm tra. Học phí khóa tiếng không gộp học phí ngành.", tint: "rgba(14,116,144,0.78)" },
+      ]}
+    />
   );
 }
 
-export const INTERN_DURATION = PATH * 4;
+export const STUDY_LEVEL_DURATION = PATH * 3;
+
+export function StudyLevelFilm() {
+  return (
+    <Reel
+      frames={[
+        { src: photos.welder, kicker: "Cao đẳng nghề", title: "Học bằng cách đứng xưởng", line: "Đội mũ hàn, thực hành nhiều hơn ngồi nghe giảng.", tint: "rgba(3,105,161,0.8)" },
+        { src: photos.circuit, kicker: "Điện tử", title: "Lắp và kiểm tra bảng mạch", line: "Ngồi một chỗ, làm trên bảng mạch chứ không chỉ trên sách.", tint: "rgba(14,116,144,0.78)" },
+        { src: photos.cap, kicker: "Đại học", title: "Có mũ chưa có việc", line: "Cần học bạ và tiếng Hoa. Muốn đi làm thì ký hợp đồng riêng.", tint: "rgba(30,64,175,0.74)" },
+      ]}
+    />
+  );
+}
+
+export const STUDY_FILE_DURATION = PATH * 3;
+
+export function StudyFileFilm() {
+  return (
+    <Reel
+      frames={[
+        { src: photos.dorm, kicker: "Tiền nhà", title: "Tiền nhà không nằm trong học phí", line: "Ký túc xá, phòng chung hoặc nhà thuê là một giấy riêng.", tint: "rgba(3,105,161,0.78)" },
+        { src: photos.sign, kicker: "Hồ sơ", title: "Ký khi trường đã nhận hồ sơ", line: "Đơn, học bạ, hộ chiếu. Bay sau giấy nhập học và visa.", tint: "rgba(14,116,144,0.78)" },
+        { src: photos.skyline, kicker: "Nơi học", title: "Hỏi tiền nhà theo thành phố", line: "Đài Bắc thường cao hơn Đài Trung và Cao Hùng.", tint: "rgba(8,47,73,0.72)" },
+      ]}
+    />
+  );
+}
+
+export const INTERN_DURATION = PATH * 3;
 
 export function InternFilm() {
   return (
-    <Film>
-      <Sequence durationInFrames={PATH}>
-        <Shot src={photos.welder} kicker="Thực tập" title="Làm trong doanh nghiệp" line="Giờ làm, người hướng dẫn và việc của tuần đầu." tint="rgba(180,83,9,0.82)" />
-      </Sequence>
-      <Sequence from={PATH} durationInFrames={PATH}>
-        <Shot src={photos.stethoscope} kicker="Chăm sóc" title="Mỗi chỗ một cách làm" line="Văn phòng, xưởng và chăm sóc là ba việc khác nhau." tint="rgba(146,64,14,0.8)" />
-      </Sequence>
-      <Sequence from={PATH * 2} durationInFrames={PATH}>
-        <Shot src={photos.grads} kicker="Giấy tờ" title="Thư nhận trước khi bay" line="Trường, công ty và bảo hiểm phải ghi đúng tên bạn." tint="rgba(180,83,9,0.74)" />
-      </Sequence>
-      <Sequence from={PATH * 3} durationInFrames={PATH}>
-        <Shot src={photos.ward} kicker="Sau kỳ" title="Ở lại thì cần hợp đồng mới" line="Lời hứa lúc thực tập không thay cho hợp đồng." tint="rgba(154,52,18,0.78)" />
-      </Sequence>
-    </Film>
+    <Reel
+      frames={[
+        { src: photos.learner, kicker: "Đang đi học", title: "Dành cho người chưa tốt nghiệp", line: "Đã nhận bằng thì xem trang lao động, vì đó là hợp đồng.", tint: "rgba(180,83,9,0.8)" },
+        { src: photos.sign, kicker: "Thư nhận", title: "Không phải hợp đồng lao động", line: "Thư ghi tên công ty, việc làm, giờ làm và người hướng dẫn.", tint: "rgba(146,64,14,0.76)" },
+        { src: photos.dining, kicker: "Nhà hàng", title: "Phục vụ bàn hoặc phụ bếp", line: "Bưng món hoặc dọn bàn. Tên khách sạn ghi trong thư nhận.", tint: "rgba(154,52,18,0.76)" },
+      ]}
+    />
   );
 }
 
-export const WORK_DURATION = PATH * 4;
+export const INTERN_PLACE_DURATION = PATH * 3;
+
+export function InternPlaceFilm() {
+  return (
+    <Reel
+      frames={[
+        { src: photos.room, kicker: "Buồng phòng", title: "Trải giường, thay khăn", line: "Dọn phòng trước giờ khách vào. Ca ghi trong thư nhận.", tint: "rgba(180,83,9,0.78)" },
+        { src: photos.welder, kicker: "Xưởng", title: "Đội mũ hàn, làm theo ca", line: "Thư nhận ghi tên xưởng, ca sáng hoặc ca đêm, và người hướng dẫn.", tint: "rgba(146,64,14,0.78)" },
+        { src: photos.care, kicker: "Người già", title: "Nói chuyện và ở cạnh", line: "Chăm người già cần nghe được tiếng Hoa và khám sức khỏe trước.", tint: "rgba(154,52,18,0.76)" },
+      ]}
+    />
+  );
+}
+
+export const INTERN_AFTER_DURATION = PATH * 3;
+
+export function InternAfterFilm() {
+  return (
+    <Reel
+      frames={[
+        { src: photos.skyline, kicker: "Địa chỉ", title: "Làm đúng số nhà trong thư", line: "Nhiều xưởng ở Đào Viên, không nằm dưới Đài Bắc 101.", tint: "rgba(180,83,9,0.76)" },
+        { src: photos.dorm, kicker: "Chỗ ở", title: "Giấy ghi ai trả tiền phòng", line: "Ký túc xá, nhà công ty hoặc nhà thuê. Trợ cấp theo ngành.", tint: "rgba(146,64,14,0.76)" },
+        { src: photos.cap, kicker: "Hết kỳ", title: "Hết kỳ chưa phải được nhận", line: "Ở lại thì ký hợp đồng mới. Tin nhắn không phải gia hạn.", tint: "rgba(154,52,18,0.78)" },
+      ]}
+    />
+  );
+}
+
+export const WORK_DURATION = PATH * 3;
 
 export function WorkFilm() {
   return (
-    <Film>
-      <Sequence durationInFrames={PATH}>
-        <Shot src={photos.circuit} kicker="Lao động" title="Xưởng cần người đúng việc" line="Cơ khí, điện tử, thực phẩm, chăm sóc." tint="rgba(15,118,110,0.84)" />
-      </Sequence>
-      <Sequence from={PATH} durationInFrames={PATH}>
-        <Shot src={photos.coffee} kicker="Hợp đồng" title="Đọc hợp đồng trước khi ký" line="Lương, ca, bảo hiểm, chỗ ở, thời hạn và ngày về." tint="rgba(13,148,136,0.78)" />
-      </Sequence>
-      <Sequence from={PATH * 2} durationInFrames={PATH}>
-        <Shot src={photos.stethoscope} kicker="Điều kiện" title="Sức khỏe theo từng việc" line="Đứng máy khác chăm sóc. Yêu cầu tiếng Hoa cũng khác." tint="rgba(15,118,110,0.8)" />
-      </Sequence>
-      <Sequence from={PATH * 3} durationInFrames={PATH}>
-        <Shot src={photos.grads} kicker="Ngày đi" title="Biết người đón trước giờ bay" line="Địa chỉ làm, chỗ ở và ngày về đã có trong kế hoạch." tint="rgba(17,94,89,0.82)" />
-      </Sequence>
-    </Film>
+    <Reel
+      frames={[
+        { src: photos.skyline, kicker: "Đài Loan", title: "Có tên việc và ngày về", line: "Lương nằm trong hợp đồng. Bay thẳng tới Đài Bắc.", tint: "rgba(15,118,110,0.8)" },
+        { src: photos.sign, kicker: "Hợp đồng", title: "Ký khi giấy đã ghi đủ", line: "Lương, giờ làm, bảo hiểm, chỗ ở, thời hạn và ngày về.", tint: "rgba(13,148,136,0.78)" },
+        { src: photos.dorm, kicker: "Chỗ ở", title: "Hỏi phòng trước ngày bay", line: "Phòng công ty, phòng chung hoặc nhà thuê. Tiền phòng viết riêng.", tint: "rgba(17,94,89,0.78)" },
+      ]}
+    />
+  );
+}
+
+export const WORK_JOB_DURATION = PATH * 4;
+
+export function WorkJobFilm() {
+  return (
+    <Reel
+      frames={[
+        { src: photos.welder, kicker: "Xưởng cơ khí", title: "Mũ hàn, ca sáng hoặc ca đêm", line: "Hợp đồng ghi tên xưởng, ca và lương trước khi ký.", tint: "rgba(15,118,110,0.8)" },
+        { src: photos.circuit, kicker: "Điện tử", title: "Ngồi lắp đúng bảng mạch", line: "Làm một vị trí đã nhận, không tự sang chuyền khác.", tint: "rgba(13,148,136,0.76)" },
+        { src: photos.kitchen, kicker: "Bếp", title: "Sơ chế và nấu, có tạp dề", line: "Giữ vệ sinh. Ca bếp và giấy khám khác ca đứng máy hàn.", tint: "rgba(17,94,89,0.76)" },
+        { src: photos.care, kicker: "Người già", title: "Nói chuyện, không đứng máy", line: "Cần tiếng Hoa. Hồ sơ xưởng không dùng cho việc này.", tint: "rgba(15,118,110,0.78)" },
+      ]}
+    />
+  );
+}
+
+export const WORK_DAY_DURATION = PATH * 2;
+
+export function WorkDayFilm() {
+  return (
+    <Reel
+      frames={[
+        { src: photos.taipei, kicker: "Ngày bay", title: "Biết ai đón trước giờ bay", line: "Tên người đón, địa chỉ phòng và số người phụ trách ca.", tint: "rgba(13,148,136,0.76)" },
+        { src: photos.room, kicker: "Ngày về", title: "Trả phòng đúng ngày đã ký", line: "Ngày về nằm trong hợp đồng, không hỏi vào tuần cuối.", tint: "rgba(17,94,89,0.78)" },
+      ]}
+    />
   );
 }
 
@@ -157,13 +228,13 @@ export function CompanyFilm() {
         <Shot src={photos.skyline} kicker={site.name} title="Du học và lao động ở Đài Loan" line="Thực tập có nhà hàng, khách sạn, và một kỳ ba tháng tại Singapore." tint="rgba(124,45,18,0.72)" />
       </Sequence>
       <Sequence from={SCENE} durationInFrames={SCENE}>
-        <Shot src={photos.books} kicker="Du học" title="Chọn trường trước khi đóng tiền" line="Ngành, học phí, chỗ ở và mốc tiếng Hoa được ghi trước." tint="rgba(3,105,161,0.82)" />
+        <Shot src={photos.learner} kicker="Du học" title="Nghe, nói, đọc, viết" line="Học phí khóa tiếng, tiền nhà và sinh hoạt là ba giấy." tint="rgba(3,105,161,0.82)" />
       </Sequence>
       <Sequence from={SCENE * 2} durationInFrames={SCENE}>
-        <Shot src={photos.hands} kicker="Thực tập" title="Biết ca khách sạn trước khi ký" line="Có chỗ làm, người hướng dẫn và thư nhận." tint="rgba(14,116,144,0.8)" />
+        <Shot src={photos.dining} kicker="Thực tập" title="Phục vụ bàn hoặc dọn phòng" line="Thư nhận ghi tên chỗ làm và người hướng dẫn." tint="rgba(14,116,144,0.8)" />
       </Sequence>
       <Sequence from={SCENE * 3} durationInFrames={SCENE}>
-        <Shot src={photos.ward} kicker="Lao động" title="Hợp đồng phải đọc được" line="Lương, bảo hiểm, chỗ ở và ngày về. Không ký chỉ vì lời nói." tint="rgba(180,83,9,0.8)" />
+        <Shot src={photos.sign} kicker="Lao động" title="Ký khi giấy đã ghi đủ" line="Lương, bảo hiểm, chỗ ở và ngày về phải có trước lúc ký." tint="rgba(180,83,9,0.8)" />
       </Sequence>
     </Film>
   );

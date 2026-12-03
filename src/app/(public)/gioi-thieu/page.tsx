@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { CompanyFilmPlayer } from "@/components/public/film";
+import { FrameFilmPlayer } from "@/components/public/film";
 import { ScrollStory } from "@/components/public/scroll-story";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { blocksFor } from "@/lib/site-defaults";
+import { openingLine } from "@/lib/path-stories";
 import { listPublicBlocks } from "@/services/site-content";
 import { cn } from "cn";
 
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
 export default async function AboutPage() {
   const blocks = await listPublicBlocks("gioi-thieu");
   const heading = blocksFor(blocks, "gioi-thieu", "heading")[0];
+  const banner = blocksFor(blocks, "gioi-thieu", "banner").find((block) => block.image_url);
+  const filmTints = ["rgba(8,47,73,0.75)", "rgba(3,105,161,0.78)", "rgba(180,83,9,0.76)", "rgba(15,118,110,0.78)"];
   const beats = blocksFor(blocks, "gioi-thieu", "beat").map((block) => ({
     id: block.id,
     kicker: block.kicker,
@@ -59,16 +62,31 @@ export default async function AboutPage() {
           </dd>
         </div>
       </dl>
-      <Image
-        src="/news/cover.png"
-        alt="Banner thực tập sinh Singapore và Đài Loan của TH EDUINTERNS"
-        width={1942}
-        height={809}
-        className="mt-6 h-auto w-full rounded-[1.5rem] sm:rounded-[1.75rem]"
-        priority
-      />
+      {banner ? (
+        <Image
+          src={banner.image_url}
+          alt={banner.image_alt || banner.title}
+          width={1942}
+          height={809}
+          className="mt-6 h-auto w-full rounded-[1.5rem] sm:rounded-[1.75rem]"
+          priority
+        />
+      ) : null}
       <div className="mt-6">
-        <CompanyFilmPlayer />
+        <FrameFilmPlayer
+          label={heading?.title || "Giới thiệu"}
+          frames={beats.flatMap((beat, index) =>
+            beat.image
+              ? [{
+                  src: beat.image,
+                  kicker: beat.kicker,
+                  title: beat.title,
+                  line: openingLine(beat.text),
+                  tint: filmTints[index % filmTints.length] ?? filmTints[0],
+                }]
+              : [],
+          )}
+        />
       </div>
       <ScrollStory beats={beats} />
       <div className="mb-10 flex flex-wrap gap-3">

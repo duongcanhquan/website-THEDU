@@ -238,12 +238,17 @@
   .story-step {
     display: flex;
     align-items: center;
-    min-height: min(26rem, calc(100svh - 8rem));
+    min-height: min(72svh, 42rem);
+    scroll-margin-top: 6rem;
   }
 }
 
+.story-step {
+  scroll-margin-top: 7.5rem;
+}
+
 .story-frame {
-  height: min(26rem, calc(100svh - 8rem));
+  height: min(34rem, calc(100svh - 7rem));
 }
 
 @keyframes banner-drift {
@@ -363,6 +368,45 @@
   border-color: color-mix(in srgb, white 18%, transparent);
   box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
   color: var(--foreground);
+}
+
+.island-sea {
+  background:
+    radial-gradient(14rem 9rem at 18% 16%, rgb(224 242 254 / 0.95), transparent 68%),
+    radial-gradient(12rem 8rem at 82% 28%, rgb(125 211 252 / 0.7), transparent 70%),
+    linear-gradient(180deg, #bae6fd 0%, #38bdf8 46%, #0369a1 100%);
+}
+
+.island-float {
+  animation: island-float 7s ease-in-out infinite;
+}
+
+.island-wave {
+  animation: island-wave 9s linear infinite;
+}
+
+.pin-live {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes island-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes island-wave {
+  to {
+    transform: translateX(-48px);
+  }
+}
+
+@keyframes pin-pulse {
+  50% {
+    transform: scale(1.45);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

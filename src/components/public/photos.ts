@@ -1,5 +1,5 @@
 function shot(id: string) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=85`;
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=70`;
 }
 
 export const photos = {
@@ -23,6 +23,19 @@ export const photos = {
   writing: shot("1434030216411-0b793f4b4173"),
   coffee: shot("1544716278-ca5e3f4abd8c"),
   laptop: shot("1516321318423-f06f85e504b3"),
+  taroko: "/taiwan/taroko.webp",
+  lake: "/taiwan/lake.webp",
+  tea: "/taiwan/tea.webp",
+  temple: "/taiwan/temple.webp",
+  jiufen: "/taiwan/jiufen.webp",
+  market: "/taiwan/market.webp",
+  festival: "/taiwan/festival.webp",
+  care: "/path/care.webp",
+  dining: "/path/dining.webp",
+  dorm: "/path/dorm.webp",
+  kitchen: "/path/kitchen.webp",
+  room: "/path/room.webp",
+  sign: "/path/sign.webp",
 } as const;
 
 export function photoForPlace(text: string): string {

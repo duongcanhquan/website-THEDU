@@ -5,7 +5,8 @@ export const pageCatalog: PageCatalogItem[] = [
     page: "home",
     label: "Trang chủ",
     slots: [
-      { slot: "hero", label: "Banner đầu" },
+      { slot: "heading", label: "Chữ trên banner và ô ứng tuyển" },
+      { slot: "hero", label: "Ảnh banner" },
       { slot: "door", label: "Ba hướng" },
       { slot: "strip", label: "Dải cảnh" },
       { slot: "place", label: "Ảnh đất nước" },
@@ -24,6 +25,7 @@ export const pageCatalog: PageCatalogItem[] = [
     label: "Giới thiệu",
     slots: [
       { slot: "heading", label: "Tiêu đề trang" },
+      { slot: "banner", label: "Ảnh đầu trang" },
       { slot: "beat", label: "Câu chuyện" },
     ],
   },
@@ -31,25 +33,27 @@ export const pageCatalog: PageCatalogItem[] = [
     page: "du-hoc",
     label: "Du học",
     slots: [
-      { slot: "heading", label: "Tiêu đề banner" },
-      { slot: "banner", label: "Ảnh banner" },
+      { slot: "heading", label: "Tiêu đề trang" },
+      { slot: "card", label: "Ba ảnh mở đầu" },
+      { slot: "beat", label: "Câu chuyện" },
     ],
   },
   {
     page: "thuc-tap",
     label: "Thực tập",
     slots: [
-      { slot: "heading", label: "Tiêu đề banner" },
-      { slot: "banner", label: "Ảnh banner" },
-      { slot: "card", label: "Thẻ ngành" },
+      { slot: "heading", label: "Tiêu đề trang" },
+      { slot: "card", label: "Ba ảnh mở đầu" },
+      { slot: "beat", label: "Câu chuyện" },
     ],
   },
   {
     page: "viec-lam",
     label: "Lao động",
     slots: [
-      { slot: "heading", label: "Tiêu đề banner" },
-      { slot: "banner", label: "Ảnh banner" },
+      { slot: "heading", label: "Tiêu đề trang" },
+      { slot: "card", label: "Ba ảnh mở đầu" },
+      { slot: "beat", label: "Câu chuyện" },
     ],
   },
   {

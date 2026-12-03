@@ -25,6 +25,10 @@ function imageHosts() {
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: imageHosts(),
+    formats: ["image/webp"],
+    deviceSizes: [640, 828, 1080, 1280],
+    imageSizes: [128, 256, 384, 480],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   transpilePackages: ["remotion", "@remotion/player"],
   cacheComponents: true,
