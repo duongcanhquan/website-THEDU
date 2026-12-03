@@ -77,18 +77,19 @@ export function PathStory({ steps, label }: { steps: PathStep[]; label: string }
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
-        <div className="flex flex-col gap-3">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-start">
+        <div className="flex min-w-0 flex-col gap-3">
           {steps.map((step, index) => (
             <article
               key={step.id}
               data-story-step
               data-story-index={index}
               className={cn(
-                "story-step story-reveal rounded-lg border border-border bg-card p-4 shadow-sm",
+                "story-step story-reveal rounded-lg border border-border bg-card p-4 shadow-sm sm:p-6",
                 motionOk && index !== active && "lg:opacity-40",
               )}
             >
+              <div className="min-w-0">
               <p className="text-xs font-semibold tracking-wide text-[var(--path)] uppercase">
                 {index + 1}. {step.kicker}
               </p>
@@ -101,6 +102,7 @@ export function PathStory({ steps, label }: { steps: PathStep[]; label: string }
                   ))}
                 </ul>
               ) : null}
+              </div>
               {wide ? null : (
                 <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-md">
                   <Image src={step.image} alt={step.alt} fill sizes="100vw" quality={70} loading={index === 0 ? "eager" : "lazy"} className="object-cover" />
