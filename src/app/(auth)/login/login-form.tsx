@@ -38,11 +38,12 @@ export function LoginForm() {
       )}
     >
       <div className="flex flex-col gap-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">Tài khoản</Label>
         <Input
           id="email"
-          type="email"
-          autoComplete="email"
+          type="text"
+          autoComplete="username"
+          placeholder="admin"
           className="h-11"
           aria-invalid={Boolean(form.formState.errors.email)}
           {...form.register("email")}

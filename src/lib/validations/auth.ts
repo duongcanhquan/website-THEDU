@@ -1,11 +1,13 @@
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  email: z.email("Email không hợp lệ"),
+  email: z.string().trim().min(1, "Nhập tài khoản").max(160),
   password: z.string().min(8, "Mật khẩu tối thiểu 8 ký tự"),
 });
 
-export const registerSchema = loginSchema.extend({
+export const registerSchema = z.object({
+  email: z.email("Email không hợp lệ"),
+  password: z.string().min(8, "Mật khẩu tối thiểu 8 ký tự"),
   name: z.string().trim().min(2, "Tên tối thiểu 2 ký tự"),
 });
 

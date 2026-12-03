@@ -95,7 +95,7 @@ export async function deleteSiteBlock(id: string): Promise<{ ok: true } | { ok: 
   return { ok: true };
 }
 
-export async function importPageDefaults(page: SitePage): Promise<{ ok: true; count: number } | { ok: false; error: string }> {
+export async function importPageDefaults(page: SitePage): Promise<{ ok: true; count: number; blocks: SiteBlock[] } | { ok: false; error: string }> {
   const access = await requireStaffAction();
   if (!access.ok) return access;
   const supabase = await createClient();
@@ -115,9 +115,10 @@ export async function importPageDefaults(page: SitePage): Promise<{ ok: true; co
       href: block.href,
       sort_order: block.sort_order,
     }));
-  const { error } = await supabase.from("site_blocks").insert(rows);
-  if (error) return { ok: false, error: "Không nạp được nội dung trang này" };
-  return { ok: true, count: rows.length };
+  const { data, error } = await supabase.from("site_blocks").insert(rows).select(columns);
+  const blocks = toBlocks(data);
+  if (error || blocks.length !== rows.length) return { ok: false, error: "Không nạp được nội dung trang này" };
+  return { ok: true, count: blocks.length, blocks };
 }
 
 export async function importDefaultBlocks(): Promise<{ ok: true; count: number } | { ok: false; error: string }> {

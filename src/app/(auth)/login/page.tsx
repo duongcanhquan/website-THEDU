@@ -15,7 +15,7 @@ export default function LoginPage() {
       <p className="text-sm font-medium text-primary">{site.name}</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">Đăng nhập</h1>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Dành cho quản trị viên và giáo vụ. Học viên không vào được khu quản trị.
+        Nhập tài khoản quản trị. Học viên không vào được khu này.
       </p>
       <div className="mt-8 rounded-xl border border-border/60 bg-card p-6">
         <LoginForm />

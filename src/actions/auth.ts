@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 
+import { z } from "zod";
+
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -10,6 +12,16 @@ import {
   registerSchema,
 } from "@/lib/validations/auth";
 import type { ActionResult } from "@/types/action";
+
+const adminAccount = "admin";
+const adminEmail = "admin@theduinterns.com.vn";
+
+function accountEmail(account: string): string | null {
+  const value = account.trim().toLowerCase();
+  if (value === adminAccount || value === adminEmail) return adminEmail;
+  const parsed = z.email().safeParse(value);
+  return parsed.success ? parsed.data : null;
+}
 
 const missingConfig: ActionResult<null> = {
   success: false,
@@ -21,13 +33,18 @@ export async function signIn(input: unknown): Promise<ActionResult<null>> {
   if (!parsed.success) {
     return {
       success: false,
-      error: parsed.error.issues[0]?.message ?? "Email hoặc mật khẩu không hợp lệ",
+      error: parsed.error.issues[0]?.message ?? "Tài khoản hoặc mật khẩu không hợp lệ",
     };
   }
+  const email = accountEmail(parsed.data.email);
+  if (!email) return { success: false, error: "Tài khoản không đúng" };
   if (!isSupabaseConfigured()) return missingConfig;
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password: parsed.data.password,
+  });
   if (error) {
     return { success: false, error: loginError(error.message) };
   }
@@ -38,7 +55,7 @@ export async function signIn(input: unknown): Promise<ActionResult<null>> {
 function loginError(message: string): string {
   const text = message.toLowerCase();
   if (text.includes("invalid login") || text.includes("invalid credentials")) {
-    return "Email hoặc mật khẩu không đúng";
+    return "Tài khoản hoặc mật khẩu không đúng";
   }
   if (text.includes("email not confirmed")) {
     return "Email chưa được xác nhận. Kiểm tra hộp thư trước khi đăng nhập.";

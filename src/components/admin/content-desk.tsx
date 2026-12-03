@@ -41,6 +41,24 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
     setDraft(blank(next, blocks.filter((block) => block.page === next).length));
   }
 
+  function openPreview(rowId: string) {
+    const preview = visible.find((item) => item.id === rowId);
+    if (!preview) return;
+    startTransition(async () => {
+      const result = await importPageDefaultsAction(page);
+      if (!result.success || !result.data) {
+        toast.error(result.error ?? "Không mở được nội dung");
+        return;
+      }
+      const match = result.data.blocks.find(
+        (item) => item.slot === preview.slot && item.sort_order === preview.sort_order && item.title === preview.title,
+      );
+      if (match) setDraft(match);
+      toast.success("Đã mở mục để sửa. Lưu xong, trang công khai dùng bản này.");
+      router.refresh();
+    });
+  }
+
   function save() {
     startTransition(async () => {
       const result = await saveSiteBlockAction(draft);
@@ -111,7 +129,15 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
         emptyTitle={`Chưa có mục trên ${pageLabel(page)}`}
         emptyDescription="Thêm mục bên dưới. Khi một nhóm có dữ liệu, trang công khai dùng nhóm đó thay cho bản sẵn."
         actions={(row) => stored.length === 0 ? (
-          <span className="text-sm text-muted-foreground">Bản sẵn</span>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 cursor-pointer"
+            disabled={pending}
+            onClick={() => openPreview(row.id)}
+          >
+            Sửa
+          </Button>
         ) : (
           <div className="flex flex-wrap gap-2">
             <Button
@@ -135,7 +161,7 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
         <div className="rounded-xl border border-border/60 px-6 py-8">
           <p className="font-heading text-base font-semibold">{pageLabel(page)} đang hiện bản sẵn</p>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Nạp bản này để sửa chữ, đổi ảnh, thêm hoặc xóa từng mục. Ảnh mới tải lên Cloudflare R2. Ảnh có sẵn trong website vẫn dùng được.
+            Bấm Sửa trên một dòng để mở đúng chữ và ảnh đang hiện. Có thể đổi tiêu đề, nội dung, ảnh, rồi lưu.
           </p>
           <Button
             type="button"
@@ -158,7 +184,7 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
         </div>
       ) : null}
 
-      {stored.length > 0 ? <form
+      {stored.length > 0 || draft.id ? <form
         className="grid gap-4 rounded-xl border border-border/60 p-4 md:grid-cols-2"
         onSubmit={(event) => {
           event.preventDefault();
@@ -201,7 +227,10 @@ export function ContentDesk({ blocks, media }: { blocks: SiteBlock[]; media: Med
           <input id="title" required className={controlClass} value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} />
         </Field>
         <Field label="Nội dung" htmlFor="body">
-          <textarea id="body" rows={3} className={`${controlClass} h-auto py-2`} value={draft.body} onChange={(event) => setDraft((current) => ({ ...current, body: event.target.value }))} />
+          <textarea id="body" rows={5} className={`${controlClass} h-auto py-2`} value={draft.body} onChange={(event) => setDraft((current) => ({ ...current, body: event.target.value }))} />
+          {draft.slot === "beat" ? (
+            <p className="text-sm text-muted-foreground">Mỗi ý phụ viết một dòng và bắt đầu bằng dấu gạch ngang.</p>
+          ) : null}
         </Field>
         <Field label="Đường dẫn hoặc email" htmlFor="href">
           <input id="href" className={controlClass} value={draft.href} onChange={(event) => setDraft((current) => ({ ...current, href: event.target.value }))} placeholder="/du-hoc" />
