@@ -7,7 +7,9 @@ import { Navbar } from "@/components/shared/navbar";
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Navbar />
+      <Suspense fallback={<div className="h-16 border-b border-border/60 bg-background" />}>
+        <Navbar />
+      </Suspense>
       <Suspense fallback={null}>
         <AccessNotice />
       </Suspense>
