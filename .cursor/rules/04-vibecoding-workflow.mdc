@@ -1,0 +1,16 @@
+---
+description: Quy trình bắt buộc khi làm tính năng mới — plan, types, Zod, service, UI có loading và empty state, rồi kiểm tra TypeScript.
+alwaysApply: true
+---
+
+# Quy trình tính năng mới
+
+Làm đúng thứ tự. Không nhảy thẳng vào UI khi chưa có kiểu và lớp dữ liệu.
+
+1. **Kế hoạch ngắn.** Liệt kê file sẽ tạo hoặc sửa. Nếu có bảng mới, nêu cột, khóa, và policy RLS trước khi viết SQL.
+2. **Kiểu và schema trước.** Cập nhật `src/types/` và Zod schema trong `src/lib/validations/` trước code gọi chúng.
+3. **Backend.** Viết hàm trong `src/services/` hoặc Server Action trong `src/actions/`. Action validate Zod rồi mới ghi database, trả `{ success, data?, error? }`.
+4. **UI.** Component chỉ gọi service hoặc action. Có Skeleton khi đang tải và empty state khi chưa có dữ liệu. Admin list dùng DataTable và toast `sonner`.
+5. **Kiểm tra trước khi kết thúc.** Import đúng đường dẫn. Không còn `any`, không còn `supabase.from` trong UI. TypeScript strict không lỗi trên file vừa sửa.
+
+Báo lại plan ở bước 1 trước khi tạo file, trừ khi người dùng đã chốt plan và bảo làm tiếp.

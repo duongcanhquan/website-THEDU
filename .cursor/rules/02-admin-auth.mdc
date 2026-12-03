@@ -1,0 +1,53 @@
+---
+description: RBAC cho khu vực admin, RLS trên Supabase, và hợp đồng form/Server Action.
+globs: ["src/app/(admin)/**/*", "src/actions/**/*", "src/services/**/*", "src/middleware.ts"]
+alwaysApply: false
+---
+
+# Admin, phân quyền, và dữ liệu
+
+## RBAC
+
+- Mọi route trong `src/app/(admin)/` được bảo vệ ở hai lớp: `src/middleware.ts`, rồi kiểm tra lại `role === "admin" || role === "staff"` trong Server Component hoặc Server Action trước khi đọc hoặc ghi dữ liệu.
+- Client Component không được tự quyết định quyền. Chỉ render theo kết quả đã kiểm tra trên server.
+- Role lấy từ session Supabase đã xác thực, không lấy từ query string, body, hay hidden input.
+
+## Row Level Security
+
+- Mỗi bảng Supabase mới phải có `ENABLE ROW LEVEL SECURITY` ngay trong migration.
+- Viết policy tường minh cho `authenticated` và cho `admin`. Không tạo bảng public không policy.
+- `staff` chỉ được các quyền đã nêu trong policy. Không dùng policy `USING (true)` cho bảng nghiệp vụ.
+
+```sql
+ALTER TABLE public.articles ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "authenticated read published"
+  ON public.articles FOR SELECT TO authenticated
+  USING (status = 'published' OR public.is_staff());
+
+CREATE POLICY "admin write articles"
+  ON public.articles FOR ALL TO authenticated
+  USING (public.is_admin()) WITH CHECK (public.is_admin());
+```
+
+## Form và Server Action
+
+- Form thêm hoặc sửa trong Admin dùng `react-hook-form` với `@hookform/resolvers/zod` và schema ở `src/lib/validations/`.
+- Mọi Server Action validate input bằng Zod trước khi ghi database. `safeParse` thất bại thì trả lỗi, không ghi.
+- Kết quả action luôn là `{ success: boolean; data?: T; error?: string }`. `T` là kiểu trong `src/types/`, không phải `any`.
+
+```ts
+export async function updateArticle(
+  input: unknown,
+): Promise<ActionResult<Article>> {
+  const parsed = articleSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: "Dữ liệu không hợp lệ" };
+  const article = await articleService.update(parsed.data);
+  return { success: true, data: article };
+}
+```
+
+## Danh sách Admin
+
+- Bảng quản lý dùng DataTable chuẩn: tìm kiếm, lọc, phân trang.
+- Đổi trạng thái (tạo, sửa, xóa, lỗi) bằng `sonner`. Có dòng trống khi chưa có dữ liệu và skeleton khi đang tải.

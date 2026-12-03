@@ -1,0 +1,33 @@
+---
+description: Giao diện enterprise phẳng, dễ đọc — shadcn/ui, token tương phản cao, admin shell và SEO public.
+globs: ["src/app/**/*.tsx", "src/components/**/*.tsx"]
+alwaysApply: false
+---
+
+# Design system
+
+Flat, readable enterprise UI. Ưu tiên shadcn/ui và `lucide-react`. Không viết CSS thuần cho thành phần mà shadcn/ui đã có, và không thêm thư viện UI khác.
+
+## Token
+
+- Màu chủ đạo `#2563EB`, map vào biến `primary`. Hỗ trợ light và dark bằng biến CSS của Tailwind, không hard-code màu rải rác trong component.
+- Bo góc đồng nhất: `rounded-lg` hoặc `rounded-xl`. Viền mảnh: `border-border/60`. Không đổ bóng trang trí; chỉ dùng shadow khi tách lớp thật sự cần.
+- Độ tương phản chữ tối thiểu 4.5:1. Focus nhìn thấy được. Tôn trọng `prefers-reduced-motion`.
+- Nội dung tiếng Việt: **Be Vietnam Pro**. Tiêu đề và số liệu: **Outfit**.
+
+```tsx
+<Button className="rounded-lg">Lưu</Button>
+<Card className="rounded-xl border border-border/60 bg-card text-card-foreground" />
+```
+
+## Admin
+
+- Khung: sidebar cố định bên trái, top header, vùng nội dung rộng.
+- Desktop và tablet đều dùng được: sidebar thu gọn trên tablet, không vỡ layout. Nội dung chính không bị sidebar che.
+- Component khung nằm ở `src/components/admin/` (Sidebar, AdminHeader, StatsCard). Primitive nằm ở `src/components/ui/`.
+
+## Public
+
+- Mỗi trang có `metadata` hoặc `generateMetadata` động: title, description, Open Graph.
+- Mặc định Server Component. `"use client"` chỉ khi có tương tác. Ảnh dùng `next/image`.
+- Mobile-first. Kiểm tra 375px, 768px, 1024px, 1440px. Không cuộn ngang.

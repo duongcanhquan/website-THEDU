@@ -1,0 +1,34 @@
+---
+description: Clean Architecture cho Next.js App Router — cấu trúc thư mục, ranh giới dữ liệu, và TypeScript strict.
+alwaysApply: true
+---
+
+# Kiến trúc
+
+Stack: Next.js App Router, TypeScript strict, Tailwind CSS, shadcn/ui, Zod, Supabase.
+
+## Cấu trúc thư mục
+
+- `src/app/(public)/` — trang công khai: landing, giới thiệu, bài viết.
+- `src/app/(auth)/` — đăng nhập, đăng ký, quên mật khẩu.
+- `src/app/(admin)/` — dashboard, quản lý dữ liệu, cài đặt.
+- `src/components/ui/` — chỉ component gốc của shadcn/ui. Không đặt logic nghiệp vụ ở đây.
+- `src/components/shared/` — dùng chung: Navbar, Footer, DataTable, ConfirmDialog.
+- `src/components/admin/` — chỉ trang quản trị: Sidebar, AdminHeader, StatsCard.
+- `src/services/` — mọi tương tác Supabase Database và Storage.
+- `src/actions/` — Server Actions cho form và mutation.
+- `src/lib/validations/` — schema Zod cho dữ liệu đầu vào.
+- `src/types/` — interface TypeScript và Supabase generated types.
+
+## Cấm
+
+- Không gọi `supabase.from(...)`, `.rpc()`, hay Storage trực tiếp trong `page.tsx` hoặc bất kỳ `.tsx` trong `src/components/`. UI chỉ nhận dữ liệu từ `src/services/` hoặc `src/actions/`.
+- Không dùng `any`. Mọi dữ liệu từ API hoặc DB phải có kiểu trong `src/types/`. Không dùng `as any`. Khi chưa chắc kiểu, nhận `unknown` rồi thu hẹp bằng Zod.
+
+```tsx
+// Sai — page.tsx hoặc component
+const { data } = await supabase.from("posts").select("*");
+
+// Đúng — page.tsx
+const posts = await listPosts(); // src/services/posts.ts → Post[]
+```
