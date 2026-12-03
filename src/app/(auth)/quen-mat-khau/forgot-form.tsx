@@ -50,7 +50,7 @@ export function ForgotForm() {
       <Button type="submit" className="h-11 cursor-pointer" disabled={pending}>
         {pending ? "Đang gửi" : "Gửi hướng dẫn"}
       </Button>
-      <Link href="/dang-nhap" className="text-sm text-primary underline-offset-4 hover:underline">
+      <Link href="/login" className="text-sm text-primary underline-offset-4 hover:underline">
         Quay lại đăng nhập
       </Link>
     </form>

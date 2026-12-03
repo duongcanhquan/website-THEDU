@@ -74,7 +74,7 @@ export function RegisterForm() {
       <Button type="submit" className="h-11 cursor-pointer" disabled={pending}>
         {pending ? "Đang tạo" : "Tạo tài khoản"}
       </Button>
-      <Link href="/dang-nhap" className="text-sm text-primary underline-offset-4 hover:underline">
+      <Link href="/login" className="text-sm text-primary underline-offset-4 hover:underline">
         Đã có tài khoản
       </Link>
     </form>

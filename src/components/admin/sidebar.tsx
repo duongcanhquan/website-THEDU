@@ -1,11 +1,14 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { LogOut, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
-import { adminNav } from "@/components/admin/nav";
+import { navForRole } from "@/components/admin/nav";
+import { signOut } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Sheet,
   SheetContent,
@@ -14,18 +17,25 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { site } from "@/lib/site";
+import type { UserSession } from "@/types/auth";
 import { cn } from "cn";
+
+const roleLabel = {
+  admin: "Quản trị",
+  staff: "Giáo vụ",
+  user: "Học viên",
+} as const;
 
 function current(pathname: string, href: string) {
   return href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
 }
 
-function NavLinks({ showLabels = false }: { showLabels?: boolean }) {
+function NavLinks({ user, showLabels = false }: { user: UserSession; showLabels?: boolean }) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Quản trị" className="flex flex-col gap-1">
-      {adminNav.map((item) => {
+      {navForRole(user.role).map((item) => {
         const active = current(pathname, item.href);
         const Icon = item.icon;
         return (
@@ -52,27 +62,58 @@ function NavLinks({ showLabels = false }: { showLabels?: boolean }) {
   );
 }
 
-export function AdminSidebar() {
+function AccountPanel({ user, compact = false }: { user: UserSession; compact?: boolean }) {
   return (
-    <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-16 flex-col border-r border-border/60 bg-sidebar md:flex lg:w-64">
-        <div className="flex h-16 items-center border-b border-border/60 px-3 lg:px-5">
-          <Link href="/admin" className="font-heading text-base font-semibold text-foreground">
-            <span className="lg:hidden">TH</span>
-            <span className="hidden lg:inline">{site.name}</span>
-          </Link>
-        </div>
-        <div className="flex-1 p-2 lg:p-3">
-          <NavLinks />
-        </div>
-      </aside>
-    </>
+    <div className={cn("border-t border-border/60 p-3", compact && "px-2")}>
+      <div className={cn("min-w-0", compact ? "hidden lg:block" : undefined)}>
+        <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
+        <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+        <Badge variant={user.role === "admin" ? "default" : "secondary"} className="mt-2">
+          {roleLabel[user.role]}
+        </Badge>
+      </div>
+      <form action={signOut} className="mt-3">
+        <Button
+          type="submit"
+          variant="outline"
+          className={cn("h-11 w-full cursor-pointer", compact && "lg:w-full md:size-11 md:px-0")}
+          aria-label="Đăng xuất"
+        >
+          <LogOut aria-hidden="true" />
+          <span className={compact ? "sr-only lg:not-sr-only lg:inline" : undefined}>Đăng xuất</span>
+        </Button>
+      </form>
+    </div>
   );
 }
 
-export function AdminMobileNav() {
+export function AdminSidebar({ user }: { user: UserSession }) {
   return (
-    <Sheet>
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-16 flex-col border-r border-border/60 bg-sidebar md:flex lg:w-64">
+      <div className="flex h-16 items-center border-b border-border/60 px-3 lg:px-5">
+        <Link href="/admin" className="font-heading text-base font-semibold text-foreground">
+          <span className="lg:hidden">TH</span>
+          <span className="hidden lg:inline">{site.name}</span>
+        </Link>
+      </div>
+      <div className="flex-1 p-2 lg:p-3">
+        <NavLinks user={user} />
+      </div>
+      <AccountPanel user={user} compact />
+    </aside>
+  );
+}
+
+export function AdminMobileNav({ user }: { user: UserSession }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         render={
           <Button
@@ -85,13 +126,14 @@ export function AdminMobileNav() {
       >
         <Menu />
       </SheetTrigger>
-      <SheetContent side="left" className="w-72 border-border/60 bg-sidebar">
+      <SheetContent side="left" className="flex w-72 flex-col border-border/60 bg-sidebar">
         <SheetHeader>
           <SheetTitle>{site.name}</SheetTitle>
         </SheetHeader>
-        <div className="px-3">
-          <NavLinks showLabels />
+        <div className="flex-1 px-3">
+          <NavLinks user={user} showLabels />
         </div>
+        <AccountPanel user={user} />
       </SheetContent>
     </Sheet>
   );

@@ -22,13 +22,20 @@ export function LoginForm() {
   return (
     <form
       className="flex flex-col gap-4"
-      onSubmit={form.handleSubmit((values) => {
-        startTransition(async () => {
-          const result = await signIn(values);
-          if (!result.success) toast.error(result.error ?? "Không đăng nhập được");
-        });
-      })}
       noValidate
+      onSubmit={form.handleSubmit(
+        (values) => {
+          startTransition(async () => {
+            const result = await signIn(values);
+            if (!result.success) {
+              toast.error(result.error ?? "Không đăng nhập được");
+            }
+          });
+        },
+        (errors) => {
+          toast.error(errors.email?.message ?? errors.password?.message ?? "Vui lòng kiểm tra lại thông tin");
+        },
+      )}
     >
       <div className="flex flex-col gap-2">
         <Label htmlFor="email">Email</Label>
@@ -59,7 +66,7 @@ export function LoginForm() {
         ) : null}
       </div>
       <Button type="submit" className="h-11 cursor-pointer" disabled={pending}>
-        {pending ? "Đang đăng nhập" : "Đăng nhập"}
+        {pending ? "Đang đăng nhập..." : "Đăng nhập"}
       </Button>
       <div className="flex justify-between text-sm">
         <Link href="/quen-mat-khau" className="text-primary underline-offset-4 hover:underline">

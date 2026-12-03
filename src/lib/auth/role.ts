@@ -39,3 +39,12 @@ export function readDisplayName(user: AuthMetadata, email: string): string {
 export function isStaffRole(role: Role | null): role is "admin" | "staff" {
   return role === "admin" || role === "staff";
 }
+
+const profileRoleSchema = z.object({
+  role: z.enum(roles),
+});
+
+export function parseProfileRole(input: unknown): Role | null {
+  const parsed = profileRoleSchema.safeParse(input);
+  return parsed.success ? parsed.data.role : null;
+}

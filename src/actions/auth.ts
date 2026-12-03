@@ -19,17 +19,31 @@ const missingConfig: ActionResult<null> = {
 export async function signIn(input: unknown): Promise<ActionResult<null>> {
   const parsed = loginSchema.safeParse(input);
   if (!parsed.success) {
-    return { success: false, error: "Email hoặc mật khẩu không hợp lệ" };
+    return {
+      success: false,
+      error: parsed.error.issues[0]?.message ?? "Email hoặc mật khẩu không hợp lệ",
+    };
   }
   if (!isSupabaseConfigured()) return missingConfig;
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
-    return { success: false, error: "Email hoặc mật khẩu không đúng" };
+    return { success: false, error: loginError(error.message) };
   }
 
   redirect("/admin");
+}
+
+function loginError(message: string): string {
+  const text = message.toLowerCase();
+  if (text.includes("invalid login") || text.includes("invalid credentials")) {
+    return "Email hoặc mật khẩu không đúng";
+  }
+  if (text.includes("email not confirmed")) {
+    return "Email chưa được xác nhận. Kiểm tra hộp thư trước khi đăng nhập.";
+  }
+  return "Không đăng nhập được. Thử lại sau.";
 }
 
 export async function signUp(input: unknown): Promise<ActionResult<null>> {
@@ -43,7 +57,7 @@ export async function signUp(input: unknown): Promise<ActionResult<null>> {
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { full_name: parsed.data.name, role: "student" } },
+    options: { data: { full_name: parsed.data.name } },
   });
   if (error) return { success: false, error: "Không tạo được tài khoản" };
 
@@ -65,7 +79,7 @@ export async function requestPasswordReset(
   const supabase = await createClient();
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: `${origin}/dang-nhap`,
+    redirectTo: `${origin}/login`,
   });
   if (error) return { success: false, error: "Không gửi được email đặt lại mật khẩu" };
 
@@ -77,5 +91,5 @@ export async function signOut(): Promise<void> {
     const supabase = await createClient();
     await supabase.auth.signOut();
   }
-  redirect("/dang-nhap");
+  redirect("/login");
 }

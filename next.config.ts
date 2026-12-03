@@ -1,7 +1,31 @@
 import type { NextConfig } from "next";
 
+function imageHosts() {
+  const patterns: NonNullable<NextConfig["images"]>["remotePatterns"] = [
+    {
+      protocol: "https",
+      hostname: "images.unsplash.com",
+      pathname: "/**",
+    },
+  ];
+  const raw = process.env.R2_PUBLIC_URL;
+  if (!raw) return patterns;
+  try {
+    patterns.push({
+      protocol: "https",
+      hostname: new URL(raw).hostname,
+      pathname: "/**",
+    });
+  } catch {
+    return patterns;
+  }
+  return patterns;
+}
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: imageHosts(),
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -3,9 +3,11 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const links = [
+  { href: "/du-hoc", label: "Du học" },
+  { href: "/viec-lam", label: "Việc làm" },
+  { href: "/cam-nang", label: "Cẩm nang" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
-  { href: "/bai-viet", label: "Bài viết" },
-  { href: "/dang-nhap", label: "Đăng nhập" },
+  { href: "/admin", label: "Quản trị" },
 ];
 
 export function Footer() {
@@ -21,7 +23,7 @@ export function Footer() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg text-sm text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 items-center rounded-lg text-sm text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {link.label}
             </Link>

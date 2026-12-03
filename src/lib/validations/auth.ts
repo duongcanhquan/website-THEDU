@@ -13,6 +13,12 @@ export const forgotPasswordSchema = z.object({
   email: z.email("Email không hợp lệ"),
 });
 
+export const updateRoleSchema = z.object({
+  userId: z.uuid("Tài khoản không hợp lệ"),
+  role: z.enum(["admin", "staff", "user"]),
+});
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+export type UpdateRoleInput = z.infer<typeof updateRoleSchema>;

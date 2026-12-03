@@ -2,53 +2,33 @@
 
 import { usePathname } from "next/navigation";
 
-import { signOut } from "@/actions/auth";
 import { AdminMobileNav } from "@/components/admin/sidebar";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import type { UserSession } from "@/types/auth";
 
-const roleLabel = {
-  admin: "Quản trị",
-  staff: "Giáo vụ",
-  student: "Học viên",
-} as const;
-
-const titles: Record<string, string> = {
-  "/admin": "Tổng quan",
-  "/admin/bai-viet": "Bài viết",
-  "/admin/cai-dat": "Cài đặt",
-};
+const titles: { href: string; label: string }[] = [
+  { href: "/admin/programs", label: "Chương trình" },
+  { href: "/admin/jobs", label: "Việc làm" },
+  { href: "/admin/posts", label: "Cẩm nang" },
+  { href: "/admin/bai-viet", label: "Bài viết" },
+  { href: "/admin/cai-dat", label: "Cài đặt" },
+  { href: "/users", label: "Nhân sự" },
+  { href: "/admin", label: "Tổng quan" },
+];
 
 export function AdminHeader({ user }: { user: UserSession }) {
   const pathname = usePathname();
-  const title = titles[pathname] ?? "Quản trị";
-  const initials = user.name.slice(0, 2).toUpperCase();
+  const title = titles.find((item) => (item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href)))?.label ?? "Quản trị";
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border/60 bg-background/95 px-4 backdrop-blur-sm md:px-6">
-      <AdminMobileNav />
+      <AdminMobileNav user={user} />
       <div className="min-w-0">
         <p className="text-xs text-muted-foreground">Quản trị</p>
         <h1 className="truncate text-base font-semibold text-foreground">{title}</h1>
       </div>
-      <div className="ms-auto flex items-center gap-2">
+      <div className="ms-auto">
         <ThemeToggle />
-        <div className="hidden items-center gap-2 sm:flex">
-          <Avatar>
-            <AvatarFallback>{initials}</AvatarFallback>
-          </Avatar>
-          <div className="leading-tight">
-            <p className="text-sm font-medium text-foreground">{user.name}</p>
-            <p className="text-xs text-muted-foreground">{roleLabel[user.role]}</p>
-          </div>
-        </div>
-        <form action={signOut}>
-          <Button type="submit" variant="outline" className="h-11 cursor-pointer">
-            Đăng xuất
-          </Button>
-        </form>
       </div>
     </header>
   );

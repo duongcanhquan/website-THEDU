@@ -1,16 +1,18 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-import { isStaffRole, readRole } from "@/lib/auth/role";
-import { allowDevAdminPreview, isSupabaseConfigured } from "@/lib/supabase/env";
+import { isStaffRole, parseProfileRole } from "@/lib/auth/role";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export async function middleware(request: NextRequest) {
-  if (allowDevAdminPreview()) return NextResponse.next();
+  if (!isSupabaseConfigured()) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key || !isSupabaseConfigured()) {
-    return NextResponse.redirect(new URL("/dang-nhap", request.url));
+  if (!url || !key) {
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   let response = NextResponse.next({ request });
@@ -32,14 +34,24 @@ export async function middleware(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getUser();
-  const role = data.user ? readRole(data.user) : null;
+  if (!data.user) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.user.id)
+    .maybeSingle();
+
+  const role = parseProfileRole(profile);
   if (!isStaffRole(role)) {
-    return NextResponse.redirect(new URL("/dang-nhap", request.url));
+    return NextResponse.redirect(new URL("/?notice=forbidden", request.url));
   }
 
   return response;
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/users", "/users/:path*"],
 };
