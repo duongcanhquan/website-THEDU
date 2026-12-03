@@ -18,6 +18,7 @@ type DataTableProps<T extends Row> = {
   searchPlaceholder?: string;
   emptyTitle: string;
   emptyDescription: string;
+  actions?: (row: T) => React.ReactNode;
 };
 
 const pageSize = 8;
@@ -28,6 +29,7 @@ export function DataTable<T extends Row>({
   searchPlaceholder = "Tìm kiếm",
   emptyTitle,
   emptyDescription,
+  actions,
 }: DataTableProps<T>) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -75,6 +77,11 @@ export function DataTable<T extends Row>({
                     {column.header}
                   </th>
                 ))}
+                {actions ? (
+                  <th scope="col" className="px-4 py-3 font-medium">
+                    Thao tác
+                  </th>
+                ) : null}
               </tr>
             </thead>
             <tbody>
@@ -85,6 +92,7 @@ export function DataTable<T extends Row>({
                       {row[column.key]}
                     </td>
                   ))}
+                  {actions ? <td className="px-4 py-3">{actions(row)}</td> : null}
                 </tr>
               ))}
             </tbody>

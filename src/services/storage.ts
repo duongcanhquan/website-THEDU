@@ -3,7 +3,7 @@ import { presignWebpUpload, readR2Config } from "@/lib/r2";
 import { getCurrentUser } from "@/services/auth";
 
 export async function createWebpUploadUrl(size: number): Promise<
-  | { ok: true; uploadUrl: string; publicUrl: string }
+  | { ok: true; uploadUrl: string; publicUrl: string; storageKey: string }
   | { ok: false; error: string }
 > {
   const user = await getCurrentUser();
@@ -17,7 +17,7 @@ export async function createWebpUploadUrl(size: number): Promise<
   try {
     const signed = await presignWebpUpload(size);
     if (!signed) return { ok: false, error: "Chưa cấu hình Cloudflare R2" };
-    return { ok: true, uploadUrl: signed.uploadUrl, publicUrl: signed.publicUrl };
+    return { ok: true, uploadUrl: signed.uploadUrl, publicUrl: signed.publicUrl, storageKey: signed.storageKey };
   } catch {
     return { ok: false, error: "Không tạo được đường tải ảnh" };
   }

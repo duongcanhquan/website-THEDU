@@ -14,7 +14,9 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <AccessNotice />
       </Suspense>
       <div className="flex-1">{children}</div>
-      <Footer />
+      <Suspense fallback={<div className="page-shell pb-4"><div className="h-24 rounded-[1.5rem] bg-white/70" /></div>}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

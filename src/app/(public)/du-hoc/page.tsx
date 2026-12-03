@@ -2,34 +2,52 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { PageBanner } from "@/components/public/page-banner";
-import { photoForPlace, photos } from "@/components/public/photos";
+import { StudyFilmPlayer } from "@/components/public/film";
+import { PathCards, PathNotes } from "@/components/public/path-reading";
+import { PathStory } from "@/components/public/path-story";
+import { photoForPlace } from "@/components/public/photos";
+import { studyNotes, studyPlaces, studyPrograms, studySteps } from "@/lib/path-stories";
 import { listPublishedPrograms } from "@/services/programs";
 
 export const metadata: Metadata = {
   title: "Du học Đài Loan",
-  description: "Chương trình du học và khóa tiếng Hoa tại Đài Loan.",
+  description: "Vì sao học tại Đài Loan, hệ thống Hoa ngữ và đại học, rồi các chương trình và thành phố.",
 };
 
 export default async function ProgramsPage() {
   const programs = await listPublishedPrograms();
 
   return (
-    <main className="page-shell py-3 sm:py-4">
-      <PageBanner
-        kicker="Du học Đài Loan"
-        title="Chương trình đang mở"
-        image={photos.students}
-        alt="Sinh viên trên khuôn viên"
-        slides={[
-          { src: photos.students, alt: "Sinh viên trên khuôn viên", label: "Khuôn viên" },
-          { src: photos.classroom, alt: "Giảng đường có sinh viên", label: "Lớp tiếng Hoa" },
-          { src: photos.campus, alt: "Cổng trường đại học", label: "Trường" },
-          { src: photos.taipei, alt: "Đài Bắc 101 dưới trời hoàng hôn", label: "Đài Bắc" },
-        ]}
-      />
+    <main className="page-shell flex flex-col gap-8 py-3 sm:py-4">
+      <header className="max-w-3xl">
+        <p className="text-sm font-semibold tracking-wide text-sky-800 uppercase">Du học</p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Học tiếng Hoa và một nghề tại Đài Loan</h1>
+        <p className="mt-4 text-lg leading-8 text-foreground">
+          Khóa tiếng trước. Rồi chọn bậc, thành phố và chi phí.
+        </p>
+      </header>
+      <div className="path-study flex flex-col gap-8 rounded-[1.75rem] px-3 py-6 sm:px-6 lg:px-8">
+        <PathNotes notes={studyNotes} />
+        <PathCards
+          title="Ba chương trình"
+          intro="Chưa đủ tiếng thì dừng ở Hoa ngữ. Mỗi cửa một bộ hồ sơ."
+          cards={studyPrograms}
+        />
+        <PathCards
+          title="Ba thành phố"
+          intro="Chọn theo trường và tiền nhà. Tên trường và thành phố phải cùng một dòng."
+          cards={studyPlaces}
+        />
+        <StudyFilmPlayer />
+        <a href="#lo-trinh-du-hoc" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--path)]">
+          Xem cách nộp hồ sơ
+        </a>
+        <div id="lo-trinh-du-hoc">
+          <PathStory steps={studySteps} label="Lộ trình du học Đài Loan" />
+        </div>
+      </div>
       {programs.length === 0 ? (
-        <p className="glass mt-6 rounded-3xl px-5 py-4 text-sm text-muted-foreground">Chưa có chương trình xuất bản.</p>
+        <p className="glass mt-6 rounded-3xl px-5 py-4 text-base leading-7 text-foreground">Chưa có khóa từng trường. Khi có tên, kỳ và học phí riêng, khóa sẽ hiện ở đây.</p>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {programs.map((program) => (

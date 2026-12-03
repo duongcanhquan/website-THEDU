@@ -18,6 +18,22 @@ export function TaiwanFilmPlayer() {
   return <StoryPlayer film="taiwan" />;
 }
 
+export function LifeFilmPlayer() {
+  return <StoryPlayer film="life" />;
+}
+
 export function CompanyFilmPlayer() {
   return <StoryPlayer film="company" />;
+}
+
+export function StudyFilmPlayer() {
+  return <StoryPlayer film="study" />;
+}
+
+export function InternFilmPlayer() {
+  return <StoryPlayer film="intern" />;
+}
+
+export function WorkFilmPlayer() {
+  return <StoryPlayer film="work" />;
 }

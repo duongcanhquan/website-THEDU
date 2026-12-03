@@ -2,34 +2,52 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { PageBanner } from "@/components/public/page-banner";
-import { photoForPlace, photos } from "@/components/public/photos";
+import { WorkFilmPlayer } from "@/components/public/film";
+import { PathCards, PathNotes } from "@/components/public/path-reading";
+import { PathStory } from "@/components/public/path-story";
+import { photoForPlace } from "@/components/public/photos";
+import { workNotes, workPlaces, workPrograms, workSteps } from "@/lib/path-stories";
 import { listOpenJobs } from "@/services/jobs";
 
 export const metadata: Metadata = {
   title: "Lao động Đài Loan",
-  description: "Đơn lao động tại Đài Loan với mức lương và điều kiện rõ ràng.",
+  description: "Vì sao đi làm tại Đài Loan, hợp đồng cần những dòng nào, rồi ngành nghề và địa điểm.",
 };
 
 export default async function JobsPage() {
   const jobs = await listOpenJobs();
 
   return (
-    <main className="page-shell py-3 sm:py-4">
-      <PageBanner
-        kicker="Lao động Đài Loan"
-        title="Đơn đang tuyển"
-        image={photos.work}
-        alt="Kỹ thuật viên trong xưởng"
-        slides={[
-          { src: photos.work, alt: "Kỹ thuật viên trong xưởng", label: "Xưởng" },
-          { src: photos.care, alt: "Môi trường chăm sóc", label: "Chăm sóc" },
-          { src: photos.intern, alt: "Nhóm làm việc", label: "Doanh nghiệp" },
-          { src: photos.skyline, alt: "Đài Bắc 101", label: "Đài Bắc" },
-        ]}
-      />
+    <main className="page-shell flex flex-col gap-8 py-3 sm:py-4">
+      <header className="max-w-3xl">
+        <p className="text-sm font-semibold tracking-wide text-teal-800 uppercase">Lao động</p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Đi làm khi sáu dòng đã có trên hợp đồng</h1>
+        <p className="mt-4 text-lg leading-8 text-foreground">
+          Xưởng, điện tử, thực phẩm hoặc chăm sóc. Lương đọc được trước khi bay.
+        </p>
+      </header>
+      <div className="path-work flex flex-col gap-8 rounded-[1.75rem] px-3 py-6 sm:px-6 lg:px-8">
+        <PathNotes notes={workNotes} />
+        <PathCards
+          title="Bốn nhóm việc"
+          intro="Đơn ghi ngành nào thì hồ sơ đối chiếu với ngành đó."
+          cards={workPrograms}
+        />
+        <PathCards
+          title="Ba vùng việc làm"
+          intro="Xưởng nằm ở khu công nghiệp. Đọc địa chỉ trên đơn."
+          cards={workPlaces}
+        />
+        <WorkFilmPlayer />
+        <a href="#lo-trinh-lao-dong" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--path)]">
+          Xem điều kiện trước khi ký
+        </a>
+        <div id="lo-trinh-lao-dong">
+          <PathStory steps={workSteps} label="Lộ trình lao động Đài Loan" />
+        </div>
+      </div>
       {jobs.length === 0 ? (
-        <p className="glass mt-6 rounded-3xl px-5 py-4 text-sm text-muted-foreground">Chưa có đơn hàng đang mở.</p>
+        <p className="glass mt-6 rounded-3xl px-5 py-4 text-base leading-7 text-foreground">Chưa có đơn đang mở. Đơn hiện ở đây khi đã có lương, ca và địa chỉ.</p>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {jobs.map((job) => (

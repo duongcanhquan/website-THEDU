@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { deleteProgramAction } from "@/actions/programs";
+import { DeleteRowButton } from "@/components/admin/delete-row-button";
 import { buttonVariants } from "@/components/ui/button";
 import { listAdminPrograms } from "@/services/programs";
 
@@ -30,6 +32,7 @@ export default async function ProgramsPage() {
                 <th className="px-4 py-3 font-medium">Tên</th>
                 <th className="px-4 py-3 font-medium">Quốc gia</th>
                 <th className="px-4 py-3 font-medium">Trạng thái</th>
+                <th className="px-4 py-3 font-medium">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -42,6 +45,9 @@ export default async function ProgramsPage() {
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">{program.country}</td>
                   <td className="px-4 py-3">{program.status === "published" ? "Xuất bản" : "Bản nháp"}</td>
+                  <td className="px-4 py-3">
+                    <DeleteRowButton id={program.id} label={program.title} action={deleteProgramAction} />
+                  </td>
                 </tr>
               ))}
             </tbody>

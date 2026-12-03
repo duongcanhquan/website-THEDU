@@ -12,7 +12,7 @@ const uploadSchema = z.object({
 
 export async function createContentImageUpload(
   input: unknown,
-): Promise<ActionResult<{ uploadUrl: string; publicUrl: string }>> {
+): Promise<ActionResult<{ uploadUrl: string; publicUrl: string; storageKey: string }>> {
   const parsed = uploadSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false, error: "Ảnh phải là WebP và nhỏ hơn 250 KB" };
@@ -22,6 +22,6 @@ export async function createContentImageUpload(
   if (!result.ok) return { success: false, error: result.error };
   return {
     success: true,
-    data: { uploadUrl: result.uploadUrl, publicUrl: result.publicUrl },
+    data: { uploadUrl: result.uploadUrl, publicUrl: result.publicUrl, storageKey: result.storageKey },
   };
 }

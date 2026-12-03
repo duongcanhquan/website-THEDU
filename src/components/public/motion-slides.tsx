@@ -69,20 +69,16 @@ export function MotionSlides({
 export function SlideControls({
   slides,
   index,
-  paused,
   onSelect,
-  onToggle,
 }: {
   slides: MotionSlide[];
   index: number;
-  paused: boolean;
   onSelect: (index: number) => void;
-  onToggle: () => void;
 }) {
   if (slides.length < 2) return null;
 
   return (
-    <div className="absolute top-3 right-3 z-20 flex items-center gap-1">
+    <div className="absolute top-3 right-3 z-20 flex items-center">
       {slides.map((slide, slideIndex) => (
         <button
           key={slide.src}
@@ -95,18 +91,11 @@ export function SlideControls({
           <span
             className={cn(
               "h-2.5 rounded-full bg-white shadow-sm transition-[width] duration-300",
-              slideIndex === index ? "w-6" : "w-2.5 opacity-70",
+              slideIndex === index ? "w-7" : "w-2.5 opacity-80",
             )}
           />
         </button>
       ))}
-      <button
-        type="button"
-        onClick={onToggle}
-        className="h-11 cursor-pointer rounded-full bg-slate-950/55 px-3 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white"
-      >
-        {paused ? "Chạy" : "Dừng"}
-      </button>
     </div>
   );
 }

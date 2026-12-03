@@ -41,10 +41,10 @@ export function ScrollStory({ beats }: { beats: StoryBeat[] }) {
   if (!current) return null;
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[0.92fr_1.08fr]">
-      <div>
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
+      <div className="min-w-0">
         {beats.map((beat) => (
-          <article id={beat.id} key={beat.id} className="py-4 lg:flex lg:min-h-[68vh] lg:items-center">
+          <article id={beat.id} key={beat.id} className="story-step py-4">
             <div className="w-full">
               <Image
                 src={beat.image}
@@ -55,15 +55,15 @@ export function ScrollStory({ beats }: { beats: StoryBeat[] }) {
               />
               <div className="glass rounded-[1.75rem] p-6 md:p-8">
                 <p className="text-sm font-medium text-primary">{beat.kicker}</p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">{beat.title}</h2>
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">{beat.title}</h2>
                 <p className="mt-3 text-base leading-7 text-muted-foreground">{beat.text}</p>
               </div>
             </div>
           </article>
         ))}
       </div>
-      <div className="sticky top-24 hidden lg:block">
-        <div className="relative overflow-hidden rounded-[1.75rem]">
+      <div className="sticky top-24 hidden self-start lg:block">
+        <div className="story-frame relative overflow-hidden rounded-[1.75rem]">
           {beats.map((beat, index) => (
             <Image
               key={beat.id}
@@ -71,18 +71,14 @@ export function ScrollStory({ beats }: { beats: StoryBeat[] }) {
               alt={index === active ? beat.alt : ""}
               width={1400}
               height={1700}
-              className={
-                index === 0
-                  ? "banner-drift aspect-[4/5] w-full object-cover"
-                  : "absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
-              }
+              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
               style={{ opacity: index === active ? 1 : 0 }}
             />
           ))}
           <div className="absolute inset-x-4 bottom-4">
             <div className="glass rounded-2xl px-4 py-3">
               <p className="text-xs font-medium text-primary">{current.kicker}</p>
-              <p className="text-lg font-semibold text-foreground">{current.title}</p>
+              <p className="line-clamp-2 text-lg font-semibold text-balance text-foreground">{current.title}</p>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 type R2Config = {
@@ -25,13 +25,8 @@ export function readR2Config(): R2Config | null {
   };
 }
 
-export async function presignWebpUpload(
-  size: number,
-): Promise<{ uploadUrl: string; publicUrl: string } | null> {
-  const config = readR2Config();
-  if (!config) return null;
-
-  const client = new S3Client({
+function r2Client(config: R2Config): S3Client {
+  return new S3Client({
     region: "auto",
     endpoint: `https://${config.accountId}.r2.cloudflarestorage.com`,
     credentials: {
@@ -39,13 +34,32 @@ export async function presignWebpUpload(
       secretAccessKey: config.secretAccessKey,
     },
   });
-  const key = `content/${crypto.randomUUID()}.webp`;
+}
+
+export async function presignWebpUpload(
+  size: number,
+): Promise<{ uploadUrl: string; publicUrl: string; storageKey: string } | null> {
+  const config = readR2Config();
+  if (!config) return null;
+
+  const storageKey = `content/${crypto.randomUUID()}.webp`;
   const command = new PutObjectCommand({
     Bucket: config.bucket,
-    Key: key,
+    Key: storageKey,
     ContentType: "image/webp",
     ContentLength: size,
   });
-  const uploadUrl = await getSignedUrl(client, command, { expiresIn: 120 });
-  return { uploadUrl, publicUrl: `${config.publicUrl}/${key}` };
+  const uploadUrl = await getSignedUrl(r2Client(config), command, { expiresIn: 120 });
+  return { uploadUrl, publicUrl: `${config.publicUrl}/${storageKey}`, storageKey };
+}
+
+export async function deleteR2Object(storageKey: string): Promise<void> {
+  if (!storageKey.startsWith("content/") || storageKey.includes("..")) return;
+  const config = readR2Config();
+  if (!config) return;
+  try {
+    await r2Client(config).send(new DeleteObjectCommand({ Bucket: config.bucket, Key: storageKey }));
+  } catch {
+    // Ảnh đã gỡ khỏi thư viện. Lỗi xóa file trên R2 không chặn thao tác.
+  }
 }

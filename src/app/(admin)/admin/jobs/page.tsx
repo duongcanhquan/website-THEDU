@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { deleteJobAction } from "@/actions/jobs";
+import { DeleteRowButton } from "@/components/admin/delete-row-button";
 import { buttonVariants } from "@/components/ui/button";
 import { listAdminJobs } from "@/services/jobs";
 
@@ -30,6 +32,7 @@ export default async function JobsPage() {
                 <th className="px-4 py-3 font-medium">Vị trí</th>
                 <th className="px-4 py-3 font-medium">Lương</th>
                 <th className="px-4 py-3 font-medium">Trạng thái</th>
+                <th className="px-4 py-3 font-medium">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -42,6 +45,9 @@ export default async function JobsPage() {
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">{job.salary_range}</td>
                   <td className="px-4 py-3">{job.status === "open" ? "Đang tuyển" : "Đã đóng"}</td>
+                  <td className="px-4 py-3">
+                    <DeleteRowButton id={job.id} label={job.title} action={deleteJobAction} />
+                  </td>
                 </tr>
               ))}
             </tbody>

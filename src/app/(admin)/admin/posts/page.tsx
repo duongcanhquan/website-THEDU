@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { deletePostAction } from "@/actions/posts";
+import { DeleteRowButton } from "@/components/admin/delete-row-button";
 import { buttonVariants } from "@/components/ui/button";
 import { listAdminPosts } from "@/services/posts";
 
-export const metadata: Metadata = { title: "Cẩm nang" };
+export const metadata: Metadata = { title: "Tin tức" };
 
 export default async function PostsPage() {
   const posts = await listAdminPosts();
@@ -12,7 +14,7 @@ export default async function PostsPage() {
   return (
     <main className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Cẩm nang</h2>
+        <h2 className="text-lg font-semibold">Tin tức</h2>
         <Link href="/admin/posts/new" className={buttonVariants({ className: "h-11" })}>
           Thêm bài viết
         </Link>
@@ -29,6 +31,7 @@ export default async function PostsPage() {
               <tr>
                 <th className="px-4 py-3 font-medium">Bài viết</th>
                 <th className="px-4 py-3 font-medium">Trạng thái</th>
+                <th className="px-4 py-3 font-medium">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -40,6 +43,9 @@ export default async function PostsPage() {
                     </Link>
                   </td>
                   <td className="px-4 py-3">{post.status === "published" ? "Xuất bản" : "Bản nháp"}</td>
+                  <td className="px-4 py-3">
+                    <DeleteRowButton id={post.id} label={post.title} action={deletePostAction} />
+                  </td>
                 </tr>
               ))}
             </tbody>

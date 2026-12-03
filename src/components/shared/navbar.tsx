@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { ThemeToggle } from "@/components/shared/theme-toggle";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -23,6 +23,8 @@ const links = [
   { href: "/du-hoc", label: "Du học" },
   { href: "/thuc-tap", label: "Thực tập" },
   { href: "/viec-lam", label: "Lao động" },
+  { href: "/tin-tuc", label: "Tin tức" },
+  { href: "/lien-he", label: "Liên hệ" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
 ];
 
@@ -69,12 +71,6 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/admin"
-                className={cn(buttonVariants({ variant: "default" }), "mt-3 h-11 px-4")}
-              >
-                Quản trị
-              </Link>
             </nav>
           </SheetContent>
         </Sheet>
@@ -92,7 +88,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 items-center rounded-lg px-2 text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 xl:px-3",
                   current ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -104,12 +100,6 @@ export function Navbar() {
 
         <div className="ms-auto flex items-center gap-2">
           <ThemeToggle />
-          <Link
-            href="/admin"
-            className={cn(buttonVariants({ variant: "default" }), "hidden h-11 px-4 lg:inline-flex")}
-          >
-            Quản trị
-          </Link>
         </div>
       </div>
     </header>

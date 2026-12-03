@@ -133,3 +133,13 @@ export async function saveProgram(
   if (error || !saved.success) return { ok: false, error: "Không tạo được chương trình" };
   return { ok: true, id: saved.data.id, slug: saved.data.slug };
 }
+
+export async function deleteProgram(id: string): Promise<{ ok: true; slug: string } | { ok: false; error: string }> {
+  const access = await requireStaffAction();
+  if (!access.ok) return access;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("programs").delete().eq("id", id).select("slug").maybeSingle();
+  const removed = z.object({ slug: z.string() }).safeParse(data);
+  if (error || !removed.success) return { ok: false, error: "Không xóa được chương trình" };
+  return { ok: true, slug: removed.data.slug };
+}

@@ -9,7 +9,8 @@ import type { UserSession } from "@/types/auth";
 const titles: { href: string; label: string }[] = [
   { href: "/admin/programs", label: "Chương trình" },
   { href: "/admin/jobs", label: "Việc làm" },
-  { href: "/admin/posts", label: "Cẩm nang" },
+  { href: "/admin/posts", label: "Tin tức" },
+  { href: "/admin/lien-he", label: "Liên hệ" },
   { href: "/admin/bai-viet", label: "Bài viết" },
   { href: "/admin/cai-dat", label: "Cài đặt" },
   { href: "/users", label: "Nhân sự" },

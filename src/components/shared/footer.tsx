@@ -1,24 +1,34 @@
 import Link from "next/link";
 
 import { site } from "@/lib/site";
+import { blocksFor } from "@/lib/site-defaults";
+import { listPublicBlocks } from "@/services/site-content";
 
 const links = [
   { href: "/dai-loan", label: "Đài Loan" },
   { href: "/du-hoc", label: "Du học" },
   { href: "/thuc-tap", label: "Thực tập" },
   { href: "/viec-lam", label: "Lao động" },
-  { href: "/cam-nang", label: "Cẩm nang" },
+  { href: "/tin-tuc", label: "Tin tức" },
+  { href: "/lien-he", label: "Liên hệ" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
-  { href: "/admin", label: "Quản trị" },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const contact = blocksFor(await listPublicBlocks("site"), "site", "contact")[0];
+
   return (
     <footer className="page-shell mt-auto pt-2 pb-4">
       <div className="glass flex w-full flex-col gap-4 rounded-[1.5rem] px-4 py-5 sm:rounded-[1.75rem] sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="font-heading text-base font-semibold text-foreground">{site.name}</p>
-          <p className="mt-1 max-w-md text-sm text-muted-foreground">{site.description}</p>
+          <p className="font-heading text-base font-semibold text-foreground">{contact?.title || site.name}</p>
+          <p className="mt-1 max-w-md text-sm text-muted-foreground">{contact?.body || site.description}</p>
+          {contact?.kicker ? <p className="mt-1 text-sm text-foreground">{contact.kicker}</p> : null}
+          {contact?.href ? (
+            <a className="mt-1 inline-flex min-h-11 items-center text-sm text-primary" href={`mailto:${contact.href}`}>
+              {contact.href}
+            </a>
+          ) : null}
         </div>
         <nav aria-label="Liên kết chân trang" className="flex flex-wrap gap-x-5 gap-y-2">
           {links.map((link) => (
