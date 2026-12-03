@@ -8,11 +8,11 @@ import { blocksFor } from "@/lib/site-defaults";
 import { stepsFromBlocks } from "@/lib/path-stories";
 import { listPublishedPrograms } from "@/services/programs";
 import { listPublicBlocks } from "@/services/site-content";
-import { GraduationCap, Languages, Wallet } from "lucide-react";
+import { GraduationCap, HardHat, Wallet } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Du học Đài Loan",
-  description: "Khóa tiếng Hoa, cao đẳng nghề hoặc đại học tại Đài Loan. Học phí, tiền nhà và sinh hoạt tính riêng.",
+  description: "Cao đẳng nghề và đại học tại Đài Loan: trình độ đầu vào, kỳ nhập học, học phí, tiền nhà và sinh hoạt.",
 };
 
 export default async function ProgramsPage() {
@@ -24,10 +24,10 @@ export default async function ProgramsPage() {
       <PathScreen
         wash="path-study"
         kicker={heading?.kicker || "Du học"}
-        title={heading?.title || "Tiếng Hoa, cao đẳng nghề hoặc đại học"}
+        title={heading?.title || "Cao đẳng nghề và đại học tại Đài Loan"}
         cards={blocksFor(blocks, "du-hoc", "card")}
         steps={stepsFromBlocks(blocksFor(blocks, "du-hoc", "beat"))}
-        icons={[Languages, GraduationCap, Wallet]}
+        icons={[HardHat, GraduationCap, Wallet]}
       />
       {programs.length === 0 ? (
         <p className="glass mt-6 rounded-3xl px-5 py-4 text-base leading-7 text-foreground">Chưa có khóa của từng trường. Khi có tên trường, kỳ nhập học và học phí riêng, khóa sẽ hiện ở đây.</p>

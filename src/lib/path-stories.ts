@@ -28,93 +28,65 @@ export type PathCard = {
 
 export const studyOpen: PathStep[] = [
   {
-    id: "study-taipei",
-    kicker: "Đài Bắc",
-    title: "Bay thẳng, học bằng tiếng Hoa",
-    text: "Đài Loan có chuyến bay thẳng từ Việt Nam. Sinh viên sống và học bằng tiếng Hoa tại Đài Bắc, Đài Trung hoặc Cao Hùng. Tiền nhà mỗi thành phố một mức, Đài Bắc thường cao hơn.",
-    points: ["Có chuyến bay thẳng", "Đài Bắc, Đài Trung hoặc Cao Hùng", "Hỏi tiền nhà trước khi chọn trường"],
-    image: photos.taipei,
-    alt: "Đài Bắc 101 dưới trời hoàng hôn",
+    id: "study-system",
+    kicker: "Hệ thống",
+    title: "Hai bậc: cao đẳng nghề và đại học",
+    text: "Du học tại Đài Loan thường vào một trong hai bậc. Cao đẳng nghề ngắn hơn và học chủ yếu bằng thực hành. Đại học theo chương trình cử nhân, thời gian dài hơn. Hai bằng không thay cho nhau.",
+    points: ["Cao đẳng nghề học bằng thực hành", "Đại học theo chương trình cử nhân", "Bằng nghề không thay bằng đại học"],
+    image: photos.books,
+    alt: "Sách mở trên bàn học",
   },
-  {
-    id: "study-market",
-    kicker: "Chợ đêm",
-    title: "Tiếng Hoa dùng cả ngoài lớp",
-    text: "Ngoài giờ học, tiếng Hoa dùng để gọi món, hỏi đường và đi tàu. Nghe được ngoài chợ thì mới theo được bài giảng trên lớp.",
-    points: ["Thực đơn và bảng giá bằng tiếng Hoa", "Gọi món là cách luyện nghe nói", "Tiếng trên lớp và ngoài đường là một"],
-    image: photos.market,
-    alt: "Quầy trà sữa trân châu tại chợ đêm Đài Bắc, giá ghi bằng tiếng Hoa",
-  },
-  {
-    id: "study-listen",
-    kicker: "Khóa tiếng",
-    title: "Khóa tiếng có bài kiểm tra",
-    text: "Khóa tiếng Hoa học theo tuần, gồm nghe, nói, đọc, viết và có bài kiểm tra. Học phí khóa tiếng nộp riêng, không gộp vào học phí ngành. Vào cao đẳng nghề hoặc đại học khi nghe được giảng viên nói.",
-    points: ["Nghe, nói, đọc, viết", "Có bài kiểm tra theo tuần", "Học phí khóa tiếng là khoản riêng"],
-    image: photos.learner,
-    alt: "Bạn trẻ đeo tai nghe, ngồi học trước máy tính",
-  },
-];
-
-export const studyLevels: PathStep[] = [
   {
     id: "study-shop",
     kicker: "Cao đẳng nghề",
-    title: "Cao đẳng nghề học bằng thực hành",
-    text: "Cao đẳng nghề dành nhiều giờ cho hàn, đứng máy và thực hành hơn là nghe giảng. Thời gian học ngắn hơn đại học. Bằng nghề không thay bằng đại học.",
-    points: ["Thực hành nhiều hơn lý thuyết", "Cơ khí, điện, bếp hoặc chăm sóc", "Hỏi xưởng nằm ở trường hay ở công ty"],
+    title: "Cao đẳng nghề học ở xưởng",
+    text: "Ở bậc này, sinh viên dành nhiều giờ cho hàn, đứng máy và thực hành hơn là nghe giảng. Xưởng thực hành có thể nằm trong trường hoặc tại công ty nhận học viên.",
+    points: ["Thực hành nhiều hơn lý thuyết", "Cơ khí, điện, bếp hoặc chăm sóc", "Hỏi xưởng ở trường hay ở công ty"],
     image: photos.welder,
     alt: "Người đội mũ hàn, đang hàn kim loại trong xưởng",
   },
   {
-    id: "study-board",
-    kicker: "Điện tử",
-    title: "Điện tử lắp trên bảng mạch",
-    text: "Học viên ngồi một chỗ, lắp và kiểm tra từng linh kiện trên bảng mạch. Chỗ thực hành có thể ở trường hoặc ở công ty nhận học viên.",
-    points: ["Làm trên bảng mạch, không chỉ trên sách", "Một vị trí, một thao tác", "Hỏi địa chỉ xưởng thực hành"],
-    image: photos.circuit,
-    alt: "Bàn tay sửa bảng mạch điện tử",
-  },
-  {
     id: "study-cap",
     kicker: "Đại học",
-    title: "Bằng đại học khác hợp đồng",
-    text: "Đại học dài hơn cao đẳng nghề, cần học bạ khá và tiếng Hoa vững hơn. Nhận bằng là hoàn thành việc học. Muốn đi làm phải có hợp đồng riêng.",
-    points: ["Cần học bạ và tiếng Hoa", "Thời gian học dài hơn khóa nghề", "Bằng tốt nghiệp không thay hợp đồng"],
+    title: "Đại học theo chương trình cử nhân",
+    text: "Đại học dài hơn cao đẳng nghề. Trường xét học bạ và yêu cầu tiếng Hoa đủ để nghe giảng. Nhận bằng là hoàn thành bậc học. Muốn đi làm phải có hợp đồng riêng.",
+    points: ["Cần học bạ khá", "Tiếng Hoa đủ để nghe giảng", "Bằng tốt nghiệp không thay hợp đồng"],
     image: photos.cap,
     alt: "Người đội mũ tốt nghiệp, phía sau là bạn cùng khóa",
   },
 ];
 
-export const studyClose: PathStep[] = [
+export const studyLevels: PathStep[] = [
   {
-    id: "study-rent",
-    kicker: "Tiền nhà",
-    title: "Học phí, nhà ở và sinh hoạt",
-    text: "Chỗ ở có thể là ký túc xá, phòng chung hoặc nhà thuê. Học phí đóng theo kỳ của trường. Ăn uống, tàu xe, bảo hiểm và sách thuộc khoản sinh hoạt. Ba khoản này ghi trên ba giấy khác nhau.",
-    points: ["Học phí theo từng kỳ", "Tiền nhà: ký túc xá, phòng chung hoặc nhà thuê", "Ăn uống, đi lại, bảo hiểm, sách"],
-    image: photos.dorm,
-    alt: "Phòng giường tầng, chăn gối xếp trên đệm",
+    id: "study-level",
+    kicker: "Trình độ",
+    title: "Mỗi bậc một mức học bạ",
+    text: "Cao đẳng nghề nhận khi học bạ và tiếng Hoa đủ cho bài thực hành. Đại học yêu cầu học bạ khá hơn và tiếng Hoa đủ để theo cả tiết giảng. Không có một mức chung cho mọi trường.",
+    points: ["Cao đẳng nghề: đủ sức học bài thực hành", "Đại học: học bạ khá hơn", "Mỗi trường một điều kiện"],
+    image: photos.learner,
+    alt: "Sinh viên ngồi học trước máy tính",
   },
   {
     id: "study-file",
-    kicker: "Hồ sơ",
-    title: "Bay sau giấy nhập học và visa",
+    kicker: "Nhập học",
+    title: "Nhập học kỳ mùa thu hoặc mùa xuân",
     text: "Hồ sơ gồm đơn, học bạ, hộ chiếu và ảnh. Thiếu một giấy có thể lỡ kỳ mùa thu hoặc kỳ mùa xuân. Chỉ mua vé khi đã có giấy nhập học và visa.",
-    points: ["Đơn, học bạ, hộ chiếu, ảnh", "Kỳ mùa thu hoặc mùa xuân", "Bay sau giấy nhập học và visa"],
+    points: ["Đơn, học bạ, hộ chiếu, ảnh", "Hai kỳ: mùa thu và mùa xuân", "Bay sau giấy nhập học và visa"],
     image: photos.sign,
     alt: "Người cầm bút ký lên tờ giấy",
   },
   {
-    id: "study-city",
-    kicker: "Nơi học",
-    title: "Tiền nhà theo từng thành phố",
-    text: "Đài Bắc có nhiều trung tâm tiếng Hoa, tiền nhà cao hơn. Đài Trung nằm giữa đảo, gần cả trường lẫn xưởng. Cao Hùng là thành phố cảng phía nam. Mỗi thành phố một mức tiền nhà.",
-    points: ["Đài Bắc: nhiều chỗ học tiếng", "Đài Trung: gần trường và xưởng", "Cao Hùng: cảng và xưởng phía nam"],
-    image: photos.skyline,
-    alt: "Đài Bắc 101 giữa các tòa nhà",
+    id: "study-rent",
+    kicker: "Học phí",
+    title: "Học phí, tiền nhà và sinh hoạt tách riêng",
+    text: "Học phí đóng theo kỳ của trường. Chỗ ở là ký túc xá, phòng chung hoặc nhà thuê, không nằm trong học phí. Ăn uống, tàu xe, bảo hiểm và sách là khoản sinh hoạt.",
+    points: ["Học phí theo từng kỳ", "Tiền nhà không nằm trong học phí", "Sinh hoạt gồm ăn, đi lại, bảo hiểm, sách"],
+    image: photos.dorm,
+    alt: "Phòng giường tầng, chăn gối xếp trên đệm",
   },
 ];
+
+export const studyClose: PathStep[] = [];
 
 export const studyStory = [...studyOpen, ...studyLevels, ...studyClose];
 

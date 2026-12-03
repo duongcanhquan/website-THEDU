@@ -6,6 +6,16 @@ import { useEffect, useRef, useState } from "react";
 import type { PathStep } from "@/lib/path-stories";
 import { cn } from "@/lib/utils";
 
+const noteShapes = [
+  "rounded-tl-[2rem] rounded-tr-lg rounded-br-[2.5rem] rounded-bl-lg",
+  "rounded-tl-lg rounded-tr-[2.5rem] rounded-br-lg rounded-bl-[2rem]",
+  "rounded-tl-[2.5rem] rounded-tr-lg rounded-br-lg rounded-bl-[2rem]",
+];
+
+function noteShape(index: number): string {
+  return noteShapes[index % noteShapes.length] ?? noteShapes[0];
+}
+
 export function PathStory({ steps, label }: { steps: PathStep[]; label: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -77,7 +87,7 @@ export function PathStory({ steps, label }: { steps: PathStep[]; label: string }
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-start">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)]">
         <div className="flex min-w-0 flex-col gap-3">
           {steps.map((step, index) => (
             <article
@@ -85,26 +95,31 @@ export function PathStory({ steps, label }: { steps: PathStep[]; label: string }
               data-story-step
               data-story-index={index}
               className={cn(
-                "story-step story-reveal rounded-lg border border-border bg-card p-4 shadow-sm sm:p-6",
-                motionOk && index !== active && "lg:opacity-40",
+                "path-note story-reveal relative scroll-mt-28 bg-[color-mix(in_srgb,var(--path)_16%,white)] px-5 py-4 text-foreground sm:px-6 sm:py-5",
+                noteShape(index),
+                motionOk && index !== active && "lg:opacity-50",
               )}
             >
               <div className="min-w-0">
-              <p className="text-xs font-semibold tracking-wide text-[var(--path)] uppercase">
-                {index + 1}. {step.kicker}
-              </p>
-              <h2 className="mt-1 text-lg font-semibold text-balance text-foreground">{step.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.text}</p>
-              {step.points.length > 0 ? (
-                <ul className="mt-3 flex flex-col gap-1 text-sm leading-6 text-foreground">
-                  {step.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              ) : null}
+                <p className="flex items-center gap-2.5 text-base font-bold text-[var(--path)]">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--path)] text-base text-white">{index + 1}</span>
+                  {step.kicker}
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{step.title}</h2>
+                <p className="mt-2 text-lg leading-8">{step.text}</p>
+                {step.points.length > 0 ? (
+                  <ul className="mt-3 flex flex-col gap-1.5 text-lg leading-7">
+                    {step.points.map((point) => (
+                      <li key={point} className="flex gap-2">
+                        <span className="mt-2.5 size-2 shrink-0 rounded-full bg-[var(--path)]" aria-hidden />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
               {wide ? null : (
-                <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-md">
+                <div className={cn("relative mt-3 aspect-[2/1] overflow-hidden", noteShape(index))}>
                   <Image src={step.image} alt={step.alt} fill sizes="100vw" quality={70} loading={index === 0 ? "eager" : "lazy"} className="object-cover" />
                 </div>
               )}
@@ -113,7 +128,7 @@ export function PathStory({ steps, label }: { steps: PathStep[]; label: string }
         </div>
 
         {wide ? (
-        <div className="story-frame sticky top-24 overflow-hidden rounded-lg bg-[#082f49]">
+        <div className="sticky top-24 aspect-[4/3] w-full overflow-hidden rounded-[2rem] rounded-bl-md bg-[#082f49] shadow-[0_16px_40px_rgb(15_39_68/18%)]">
           <div className="absolute inset-x-3 top-3 z-10 flex flex-wrap gap-1.5">
             {steps.map((step, index) => (
               <button

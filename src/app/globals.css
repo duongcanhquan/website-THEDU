@@ -244,6 +244,11 @@
     min-height: min(72svh, 42rem);
     scroll-margin-top: 6rem;
   }
+
+  .path-note.story-step {
+    min-height: 0;
+    justify-content: flex-start;
+  }
 }
 
 .story-step {
@@ -252,6 +257,11 @@
 
 .story-frame {
   height: min(34rem, calc(100svh - 7rem));
+}
+
+.path-stage {
+  height: min(20rem, calc(100svh - 10rem));
+  border-radius: 2rem 0.5rem 2rem 2rem;
 }
 
 @keyframes banner-drift {

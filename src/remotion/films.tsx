@@ -99,9 +99,9 @@ export function StudyFilm() {
   return (
     <Reel
       frames={[
-        { src: photos.taipei, kicker: "Đài Bắc", title: "Bay thẳng, học bằng tiếng Hoa", line: "Đài Loan có chuyến bay thẳng từ Việt Nam.", tint: "rgba(3,105,161,0.78)" },
-        { src: photos.market, kicker: "Chợ đêm", title: "Tiếng Hoa dùng cả ngoài lớp", line: "Tiếng Hoa dùng để gọi món, hỏi đường và đi tàu.", tint: "rgba(30,64,175,0.74)" },
-        { src: photos.learner, kicker: "Khóa tiếng", title: "Khóa tiếng có bài kiểm tra", line: "Học phí khóa tiếng nộp riêng, không gộp học phí ngành.", tint: "rgba(14,116,144,0.78)" },
+        { src: photos.books, kicker: "Hệ thống", title: "Hai bậc: cao đẳng nghề và đại học", line: "Cao đẳng nghề ngắn hơn. Đại học theo chương trình cử nhân.", tint: "rgba(3,105,161,0.78)" },
+        { src: photos.welder, kicker: "Cao đẳng nghề", title: "Cao đẳng nghề học ở xưởng", line: "Nhiều giờ thực hành hơn là nghe giảng.", tint: "rgba(30,64,175,0.74)" },
+        { src: photos.cap, kicker: "Đại học", title: "Đại học theo chương trình cử nhân", line: "Cần học bạ khá và tiếng Hoa đủ để nghe giảng.", tint: "rgba(14,116,144,0.78)" },
       ]}
     />
   );
@@ -113,9 +113,9 @@ export function StudyLevelFilm() {
   return (
     <Reel
       frames={[
-        { src: photos.welder, kicker: "Cao đẳng nghề", title: "Cao đẳng nghề học bằng thực hành", line: "Nhiều giờ hàn, đứng máy và thực hành hơn là nghe giảng.", tint: "rgba(3,105,161,0.8)" },
-        { src: photos.circuit, kicker: "Điện tử", title: "Điện tử lắp trên bảng mạch", line: "Lắp và kiểm tra linh kiện trên bảng mạch.", tint: "rgba(14,116,144,0.78)" },
-        { src: photos.cap, kicker: "Đại học", title: "Bằng đại học khác hợp đồng", line: "Nhận bằng là xong việc học. Đi làm cần hợp đồng riêng.", tint: "rgba(30,64,175,0.74)" },
+        { src: photos.learner, kicker: "Trình độ", title: "Mỗi bậc một mức học bạ", line: "Đại học yêu cầu học bạ khá hơn cao đẳng nghề.", tint: "rgba(3,105,161,0.8)" },
+        { src: photos.sign, kicker: "Nhập học", title: "Nhập học kỳ mùa thu hoặc mùa xuân", line: "Hồ sơ gồm đơn, học bạ, hộ chiếu và ảnh.", tint: "rgba(14,116,144,0.78)" },
+        { src: photos.dorm, kicker: "Học phí", title: "Học phí, tiền nhà và sinh hoạt tách riêng", line: "Tiền nhà không nằm trong học phí.", tint: "rgba(30,64,175,0.74)" },
       ]}
     />
   );
@@ -127,9 +127,9 @@ export function StudyFileFilm() {
   return (
     <Reel
       frames={[
-        { src: photos.dorm, kicker: "Tiền nhà", title: "Học phí, nhà ở và sinh hoạt", line: "Ba khoản này ghi trên ba giấy khác nhau.", tint: "rgba(3,105,161,0.78)" },
-        { src: photos.sign, kicker: "Hồ sơ", title: "Bay sau giấy nhập học và visa", line: "Hồ sơ gồm đơn, học bạ, hộ chiếu và ảnh.", tint: "rgba(14,116,144,0.78)" },
-        { src: photos.skyline, kicker: "Nơi học", title: "Tiền nhà theo từng thành phố", line: "Đài Bắc thường cao hơn Đài Trung và Cao Hùng.", tint: "rgba(8,47,73,0.72)" },
+        { src: photos.books, kicker: "Hệ thống", title: "Hai bằng không thay cho nhau", line: "Bằng cao đẳng nghề không thay bằng đại học.", tint: "rgba(3,105,161,0.78)" },
+        { src: photos.cap, kicker: "Đại học", title: "Bằng cử nhân không phải hợp đồng", line: "Muốn đi làm phải có hợp đồng riêng.", tint: "rgba(14,116,144,0.78)" },
+        { src: photos.dorm, kicker: "Học phí", title: "Ba khoản ghi trên ba giấy", line: "Học phí, tiền nhà và sinh hoạt tính riêng.", tint: "rgba(8,47,73,0.72)" },
       ]}
     />
   );
