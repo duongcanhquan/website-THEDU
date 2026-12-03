@@ -41,12 +41,12 @@ export default async function TaiwanPage() {
         <div className="relative flex min-h-[48svh] max-w-3xl flex-col justify-end p-6 text-white sm:p-10">
           <p className="text-sm font-semibold tracking-wide text-amber-200 uppercase">{heading?.kicker || "Đài Loan"}</p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {heading?.title || "Hòn đảo và những dòng người"}
+            {heading?.title || "Đất nước, con người và văn hóa"}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-white/90">
-            {heading?.body || "Cuộn để đi từ biển đông vào phố. Núi, hồ, đồi trà, đền, đèn lồng và chợ đêm, rồi đến những người đang sống trên đảo."}
+            {heading?.body || "Đảo có núi ở giữa, đồng bằng phía tây và biển phía đông. Bốn vùng thường được nhắc là Đài Bắc, Đài Trung, Cao Hùng và Hoa Liên."}
           </p>
-          <p className="mt-6 text-sm font-semibold tracking-wide text-amber-100">{steps.length} cảnh · cuộn để đi dọc đảo</p>
+          <p className="mt-6 text-sm font-semibold tracking-wide text-amber-100">{steps.length} phần giới thiệu</p>
         </div>
       </header>
 

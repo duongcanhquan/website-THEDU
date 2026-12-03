@@ -5,7 +5,7 @@ import { requireStaff } from "@/services/auth";
 
 export const metadata: Metadata = {
   title: "Bài viết",
-  description: "Quản lý bài viết nhà trường.",
+  description: "Quản lý bài viết.",
 };
 
 export default async function AdminArticlesPage() {

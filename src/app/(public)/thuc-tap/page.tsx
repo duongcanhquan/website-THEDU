@@ -11,7 +11,7 @@ import { cn } from "cn";
 
 export const metadata: Metadata = {
   title: "Thực tập Đài Loan",
-  description: "Thực tập khác hợp đồng lao động, chỗ làm ở khách sạn, xưởng hoặc chăm sóc, rồi chỗ ở và ngày về.",
+  description: "Thực tập cho sinh viên chưa tốt nghiệp. Thư nhận khác hợp đồng lao động.",
 };
 
 export default async function InternshipPage() {
@@ -23,7 +23,7 @@ export default async function InternshipPage() {
       <PathScreen
         wash="path-intern"
         kicker={heading?.kicker || "Thực tập"}
-        title={heading?.title || "Làm thử khi còn đi học, giấy thực tập không phải hợp đồng"}
+        title={heading?.title || "Thực tập khi còn là sinh viên, khác hợp đồng lao động"}
         cards={blocksFor(blocks, "thuc-tap", "card")}
         steps={stepsFromBlocks(blocksFor(blocks, "thuc-tap", "beat"))}
         icons={[Clock3, UserRound, FileCheck]}

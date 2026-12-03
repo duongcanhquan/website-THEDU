@@ -5,10 +5,10 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Bài viết",
-  description: "Tin tức và bài viết từ nhà trường.",
+  description: "Bài đã xuất bản của TH EDUINTERNS.",
   openGraph: {
     title: `Bài viết | ${site.name}`,
-    description: "Tin tức và bài viết từ nhà trường.",
+    description: "Bài đã xuất bản của TH EDUINTERNS.",
   },
 };
 
@@ -18,7 +18,7 @@ export default async function ArticlesPage() {
   return (
     <main className="page-shell py-8">
       <h1 className="text-4xl font-semibold tracking-tight">Bài viết</h1>
-      <p className="mt-3 text-base text-muted-foreground">Các bài đã xuất bản từ nhà trường.</p>
+      <p className="mt-3 text-base text-muted-foreground">Các bài đã xuất bản.</p>
 
       {articles.length === 0 ? (
         <div className="mt-10 rounded-xl border border-border/60 px-6 py-16 text-center">

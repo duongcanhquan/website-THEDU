@@ -12,7 +12,7 @@ import { GraduationCap, Languages, Wallet } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Du học Đài Loan",
-  description: "Vì sao học tại Đài Loan, chọn Hoa ngữ, nghề hoặc đại học, rồi học phí, hồ sơ và thành phố.",
+  description: "Khóa tiếng Hoa, cao đẳng nghề hoặc đại học tại Đài Loan. Học phí, tiền nhà và sinh hoạt tính riêng.",
 };
 
 export default async function ProgramsPage() {
@@ -24,7 +24,7 @@ export default async function ProgramsPage() {
       <PathScreen
         wash="path-study"
         kicker={heading?.kicker || "Du học"}
-        title={heading?.title || "Học tiếng Hoa, rồi học nghề hoặc đại học"}
+        title={heading?.title || "Tiếng Hoa, cao đẳng nghề hoặc đại học"}
         cards={blocksFor(blocks, "du-hoc", "card")}
         steps={stepsFromBlocks(blocksFor(blocks, "du-hoc", "beat"))}
         icons={[Languages, GraduationCap, Wallet]}

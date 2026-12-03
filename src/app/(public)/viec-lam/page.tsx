@@ -12,7 +12,7 @@ import { Banknote, CalendarCheck, HardHat } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Lao động Đài Loan",
-  description: "Hợp đồng ghi lương, giờ làm, bảo hiểm, chỗ ở, thời hạn và ngày về, rồi từng nhóm việc.",
+  description: "Hợp đồng lao động ghi lương, giờ làm, bảo hiểm, chỗ ở và ngày về nước.",
 };
 
 export default async function JobsPage() {
@@ -24,7 +24,7 @@ export default async function JobsPage() {
       <PathScreen
         wash="path-work"
         kicker={heading?.kicker || "Lao động"}
-        title={heading?.title || "Đi làm khi giấy đã ghi lương, ca, chỗ ở và ngày về"}
+        title={heading?.title || "Hợp đồng ghi lương, ca làm, chỗ ở và ngày về"}
         cards={blocksFor(blocks, "viec-lam", "card")}
         steps={stepsFromBlocks(blocksFor(blocks, "viec-lam", "beat"))}
         icons={[Banknote, HardHat, CalendarCheck]}
