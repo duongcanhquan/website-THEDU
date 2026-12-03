@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { CoverImage } from "@/components/shared/cover-image";
+import { PageBanner } from "@/components/public/page-banner";
+import { photoForPlace } from "@/components/public/photos";
 import { RichText } from "@/components/shared/rich-text";
 import { shareMetadata } from "@/lib/seo";
 import { getPublishedProgram } from "@/services/programs";
@@ -26,27 +27,32 @@ export default async function ProgramPage({ params }: PageProps) {
   if (!program) notFound();
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-10 md:px-6 md:py-14">
-      <p className="text-sm font-medium text-primary">{program.country}</p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{program.title}</h1>
-      <p className="mt-4 text-base leading-7 text-muted-foreground">{program.summary}</p>
-      <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
-        <div>
-          <dt className="text-muted-foreground">Học phí</dt>
-          <dd className="font-medium">{program.tuition_fee}</dd>
+    <article className="page-shell py-3 sm:py-4">
+      <PageBanner
+        kicker={program.country}
+        title={program.title}
+        image={program.thumbnail_url || photoForPlace(program.country)}
+        alt={program.title}
+      />
+      <div className="glass mt-5 w-full rounded-[1.5rem] px-4 py-5 sm:rounded-[1.75rem] sm:px-6 sm:py-6 lg:px-8">
+        <p className="text-base leading-7 text-muted-foreground">{program.summary}</p>
+        <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
+          <div className="rounded-2xl bg-background/80 p-4">
+            <dt className="text-muted-foreground">Học phí</dt>
+            <dd className="mt-1 font-medium">{program.tuition_fee}</dd>
+          </div>
+          <div className="rounded-2xl bg-background/80 p-4">
+            <dt className="text-muted-foreground">Thời lượng</dt>
+            <dd className="mt-1 font-medium">{program.duration}</dd>
+          </div>
+          <div className="rounded-2xl bg-background/80 p-4">
+            <dt className="text-muted-foreground">Học bổng</dt>
+            <dd className="mt-1 font-medium">{program.scholarship_info || "Đang cập nhật"}</dd>
+          </div>
+        </dl>
+        <div className="mt-8">
+          <RichText html={program.content} />
         </div>
-        <div>
-          <dt className="text-muted-foreground">Thời lượng</dt>
-          <dd className="font-medium">{program.duration}</dd>
-        </div>
-        <div>
-          <dt className="text-muted-foreground">Học bổng</dt>
-          <dd className="font-medium">{program.scholarship_info || "Đang cập nhật"}</dd>
-        </div>
-      </dl>
-      <CoverImage src={program.thumbnail_url} alt={program.title} />
-      <div className="mt-10">
-        <RichText html={program.content} />
       </div>
     </article>
   );

@@ -6,8 +6,8 @@ import { Navbar } from "@/components/shared/navbar";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <Suspense fallback={<div className="h-16 border-b border-border/60 bg-background" />}>
+    <div className="public-canvas flex min-h-full flex-1 flex-col">
+      <Suspense fallback={<div className="page-shell pt-3"><div className="h-16 rounded-2xl bg-white/70" /></div>}>
         <Navbar />
       </Suspense>
       <Suspense fallback={null}>
@@ -15,6 +15,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </Suspense>
       <div className="flex-1">{children}</div>
       <Footer />
-    </>
+    </div>
   );
 }

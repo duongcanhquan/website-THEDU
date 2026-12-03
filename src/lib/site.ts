@@ -10,6 +10,6 @@ function readSiteUrl(): string {
 
 export const site = {
   name: "TH EDUINTERN",
-  description: "Tư vấn du học, đào tạo nghề và việc làm quốc tế tại Nhật Bản, Đức, Hàn Quốc và Đài Loan.",
+  description: "Tư vấn du học, thực tập và lao động tại Đài Loan.",
   url: readSiteUrl(),
 } as const;

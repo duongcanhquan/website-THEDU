@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listPublishedPosts(),
   ]);
 
-  const staticRoutes: MetadataRoute.Sitemap = ["/", "/du-hoc", "/viec-lam", "/cam-nang", "/gioi-thieu"].map(
+  const staticRoutes: MetadataRoute.Sitemap = ["/", "/dai-loan", "/du-hoc", "/thuc-tap", "/viec-lam", "/cam-nang", "/gioi-thieu"].map(
     (path) => ({
       url: absoluteUrl(path),
       changeFrequency: path === "/" ? "weekly" : "daily",

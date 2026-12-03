@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: imageHosts(),
   },
+  transpilePackages: ["remotion", "@remotion/player"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

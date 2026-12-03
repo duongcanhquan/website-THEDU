@@ -19,9 +19,10 @@ import { cn } from "cn";
 
 const links = [
   { href: "/", label: "Trang chủ" },
+  { href: "/dai-loan", label: "Đài Loan" },
   { href: "/du-hoc", label: "Du học" },
-  { href: "/viec-lam", label: "Việc làm" },
-  { href: "/cam-nang", label: "Cẩm nang" },
+  { href: "/thuc-tap", label: "Thực tập" },
+  { href: "/viec-lam", label: "Lao động" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
 ];
 
@@ -38,15 +39,15 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 md:px-6">
+    <header className="page-shell sticky top-0 z-40 pt-3">
+      <div className="glass flex h-16 w-full items-center gap-2 rounded-2xl px-2 sm:gap-3 sm:px-4">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
             render={
               <Button
                 variant="outline"
                 size="icon"
-                className="size-11 cursor-pointer md:hidden"
+                className="size-11 cursor-pointer lg:hidden"
                 aria-label="Mở menu"
               />
             }
@@ -78,11 +79,11 @@ export function Navbar() {
           </SheetContent>
         </Sheet>
 
-        <Link href="/" className="truncate font-heading text-base font-semibold tracking-tight text-foreground sm:text-lg">
+        <Link href="/" className="shrink-0 font-heading text-base font-semibold tracking-tight whitespace-nowrap text-foreground sm:text-lg">
           {site.name}
         </Link>
 
-        <nav aria-label="Chính" className="ms-6 hidden items-center gap-1 md:flex">
+        <nav aria-label="Chính" className="ms-4 hidden items-center gap-1 lg:flex">
           {links.map((link) => {
             const current = isCurrent(pathname, link.href);
             return (
@@ -91,7 +92,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   current ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -105,7 +106,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link
             href="/admin"
-            className={cn(buttonVariants({ variant: "default" }), "hidden h-11 px-4 md:inline-flex")}
+            className={cn(buttonVariants({ variant: "default" }), "hidden h-11 px-4 lg:inline-flex")}
           >
             Quản trị
           </Link>

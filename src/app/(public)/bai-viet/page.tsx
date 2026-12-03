@@ -16,7 +16,7 @@ export default async function ArticlesPage() {
   const articles = await listPublishedArticles();
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-14 md:px-6">
+    <main className="page-shell py-8">
       <h1 className="text-4xl font-semibold tracking-tight">Bài viết</h1>
       <p className="mt-3 text-base text-muted-foreground">Các bài đã xuất bản từ nhà trường.</p>
 

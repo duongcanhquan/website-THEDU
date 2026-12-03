@@ -3,8 +3,10 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const links = [
+  { href: "/dai-loan", label: "Đài Loan" },
   { href: "/du-hoc", label: "Du học" },
-  { href: "/viec-lam", label: "Việc làm" },
+  { href: "/thuc-tap", label: "Thực tập" },
+  { href: "/viec-lam", label: "Lao động" },
   { href: "/cam-nang", label: "Cẩm nang" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
   { href: "/admin", label: "Quản trị" },
@@ -12,8 +14,8 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border/60">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-6">
+    <footer className="page-shell mt-auto pt-2 pb-4">
+      <div className="glass flex w-full flex-col gap-4 rounded-[1.5rem] px-4 py-5 sm:rounded-[1.75rem] sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-heading text-base font-semibold text-foreground">{site.name}</p>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">{site.description}</p>
