@@ -18,7 +18,7 @@ export function ContactForm() {
   if (received) {
     return (
       <p className="text-base leading-8 text-foreground">
-        Đã ghi nhận hồ sơ. {site.name} sẽ liên hệ theo số điện thoại hoặc email vừa gửi.
+        Đã nhận hồ sơ. {site.name} sẽ gọi điện hoặc gửi email cho bạn.
       </p>
     );
   }

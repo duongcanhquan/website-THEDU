@@ -13,9 +13,9 @@ export default function ContactPage() {
     <main className="page-shell grid gap-8 py-3 sm:py-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.1fr)] lg:items-start">
       <header className="max-w-xl">
         <p className="text-sm font-semibold tracking-wide text-primary uppercase">Liên hệ</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance text-foreground">Gửi hồ sơ để được ghi nhận</h1>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance text-foreground">Gửi hồ sơ, chúng tôi sẽ gọi lại</h1>
         <p className="mt-4 text-lg leading-8 text-foreground">
-          Chọn du học, thực tập hoặc lao động. Viết rõ bậc học hoặc ngành muốn làm. Hồ sơ vào danh sách của {site.name}.
+          Chọn du học, thực tập hoặc lao động. Viết rõ bậc học hoặc ngành bạn muốn làm. {site.name} lưu hồ sơ và có người gọi lại.
         </p>
         <address className="mt-6 flex flex-col gap-1 text-base text-foreground not-italic">
           <span>{site.address}</span>

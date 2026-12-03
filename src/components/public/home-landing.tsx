@@ -100,7 +100,7 @@ export async function HomeLanding() {
         <div className="max-w-2xl">
           <p className="text-sm font-semibold tracking-wide text-primary uppercase">Ứng tuyển</p>
           <h2 className="mt-1 text-2xl font-semibold text-foreground">Gửi hồ sơ du học, thực tập hoặc lao động</h2>
-          <p className="mt-2 text-base leading-7 text-foreground">Hồ sơ được ghi vào danh sách liên hệ. Có người phụ trách sẽ gọi lại theo số điện thoại.</p>
+          <p className="mt-2 text-base leading-7 text-foreground">Gửi hồ sơ xong, nhân viên sẽ gọi lại đúng số điện thoại bạn để lại.</p>
         </div>
         <Link href="/lien-he" className={cn(buttonVariants(), "h-11 px-5")}>
           Gửi hồ sơ

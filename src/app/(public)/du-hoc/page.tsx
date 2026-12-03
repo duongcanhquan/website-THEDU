@@ -23,19 +23,19 @@ export default async function ProgramsPage() {
         <p className="text-sm font-semibold tracking-wide text-sky-800 uppercase">Du học</p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Học tiếng Hoa và một nghề tại Đài Loan</h1>
         <p className="mt-4 text-lg leading-8 text-foreground">
-          Khóa tiếng trước. Rồi chọn bậc, thành phố và chi phí.
+          Học tiếng Hoa trước. Sau đó chọn bậc học, thành phố và tính riêng từng khoản chi phí.
         </p>
       </header>
       <div className="path-study flex flex-col gap-8 rounded-[1.75rem] px-3 py-6 sm:px-6 lg:px-8">
         <PathNotes notes={studyNotes} />
         <PathCards
           title="Ba chương trình"
-          intro="Chưa đủ tiếng thì dừng ở Hoa ngữ. Mỗi cửa một bộ hồ sơ."
+          intro="Tiếng chưa đủ thì học khóa Hoa ngữ. Mỗi bậc học cần một bộ hồ sơ riêng."
           cards={studyPrograms}
         />
         <PathCards
           title="Ba thành phố"
-          intro="Chọn theo trường và tiền nhà. Tên trường và thành phố phải cùng một dòng."
+          intro="Chọn thành phố theo trường bạn vào và tiền nhà bạn trả được."
           cards={studyPlaces}
         />
         <StudyFilmPlayer />
@@ -47,7 +47,7 @@ export default async function ProgramsPage() {
         </div>
       </div>
       {programs.length === 0 ? (
-        <p className="glass mt-6 rounded-3xl px-5 py-4 text-base leading-7 text-foreground">Chưa có khóa từng trường. Khi có tên, kỳ và học phí riêng, khóa sẽ hiện ở đây.</p>
+        <p className="glass mt-6 rounded-3xl px-5 py-4 text-base leading-7 text-foreground">Chưa có khóa của từng trường. Khi có tên trường, kỳ nhập học và học phí riêng, khóa sẽ hiện ở đây.</p>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {programs.map((program) => (

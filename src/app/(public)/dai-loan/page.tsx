@@ -51,7 +51,7 @@ export default async function TaiwanPage() {
 
       <div className="glass flex flex-col gap-4 rounded-[1.75rem] p-6 md:flex-row md:items-center md:justify-between">
         <p className="max-w-xl text-lg leading-8 font-medium text-foreground">
-          Du học để vào trường. Thực tập để đứng trong doanh nghiệp. Lao động để đi làm theo hợp đồng đã ghi rõ.
+          Du học là vào trường. Thực tập là làm thử trong doanh nghiệp. Lao động là đi làm theo hợp đồng đã ghi rõ lương và ngày về.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link href="/du-hoc" className={cn(buttonVariants(), "h-11 px-5")}>

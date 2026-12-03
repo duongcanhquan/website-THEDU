@@ -17,9 +17,9 @@ export default async function NewsPage() {
     <main className="page-shell flex flex-col gap-6 py-3 sm:py-4">
       <header className="max-w-3xl">
         <p className="text-sm font-semibold tracking-wide text-primary uppercase">Tin tức</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Việc cần biết trước khi đi Đài Loan</h1>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Tin tức trước khi đi Đài Loan</h1>
         <p className="mt-4 text-lg leading-8 text-foreground">
-          Bài về chương trình thực tập, tiếng Hoa, hồ sơ và những dòng phải có trên hợp đồng.
+          Tin về chương trình thực tập, khóa tiếng Hoa, hồ sơ và những mục cần có trong hợp đồng.
         </p>
       </header>
       {posts.length === 0 ? (
