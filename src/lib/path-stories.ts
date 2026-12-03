@@ -198,14 +198,14 @@ export const internNotes: PathNote[] = [
     kicker: "Hiệu quả",
     title: "Cuối kỳ có nhận xét",
     text: "Ở lại thì viết hợp đồng mới: lương, bảo hiểm, ngày về. Tin nhắn không phải gia hạn.",
-    points: ["Việc tuần đầu có tên", "Có nhận xét", "Ở lại phải thành hợp đồng"],
+    points: ["Việc tuần đầu có tên", "Trợ cấp theo ngành, không một mức chung", "Ở lại phải thành hợp đồng"],
   },
 ];
 
 export const internPrograms: PathCard[] = [
   {
-    title: "Văn phòng và dịch vụ",
-    text: "Việc trên máy, gặp khách, theo nhóm. Cần tiếng để nghe và viết lại.",
+    title: "Nhà hàng và khách sạn",
+    text: "Ca phục vụ, bếp hoặc buồng phòng. Fanpage đang nêu Marriott, Palais de Chine, Capella Taipei, InterContinental Taipei và Farglory Hotel ở Hoa Liên.",
   },
   {
     title: "Xưởng và kỹ thuật",

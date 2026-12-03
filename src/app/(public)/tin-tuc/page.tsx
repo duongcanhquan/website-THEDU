@@ -19,7 +19,7 @@ export default async function NewsPage() {
         <p className="text-sm font-semibold tracking-wide text-primary uppercase">Tin tức</p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Việc cần biết trước khi đi Đài Loan</h1>
         <p className="mt-4 text-lg leading-8 text-foreground">
-          Bài viết về tiếng Hoa, hồ sơ thực tập và những dòng phải có trên hợp đồng lao động.
+          Bài về chương trình thực tập, tiếng Hoa, hồ sơ và những dòng phải có trên hợp đồng.
         </p>
       </header>
       {posts.length === 0 ? (

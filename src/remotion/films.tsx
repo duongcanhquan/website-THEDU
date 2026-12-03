@@ -154,13 +154,13 @@ export function CompanyFilm() {
   return (
     <Film>
       <Sequence durationInFrames={SCENE}>
-        <Shot src={photos.skyline} kicker={site.name} title="Chỉ làm việc với Đài Loan" line="Một nước. Ba hướng: du học, thực tập, lao động." tint="rgba(124,45,18,0.72)" />
+        <Shot src={photos.skyline} kicker={site.name} title="Du học và lao động ở Đài Loan" line="Thực tập có nhà hàng, khách sạn, và một kỳ ba tháng tại Singapore." tint="rgba(124,45,18,0.72)" />
       </Sequence>
       <Sequence from={SCENE} durationInFrames={SCENE}>
         <Shot src={photos.books} kicker="Du học" title="Chọn trường trước khi đóng tiền" line="Ngành, học phí, chỗ ở và mốc tiếng Hoa được ghi trước." tint="rgba(3,105,161,0.82)" />
       </Sequence>
       <Sequence from={SCENE * 2} durationInFrames={SCENE}>
-        <Shot src={photos.hands} kicker="Thực tập" title="Thử việc trong môi trường thật" line="Biết ca làm, người hướng dẫn và việc được giao." tint="rgba(14,116,144,0.8)" />
+        <Shot src={photos.hands} kicker="Thực tập" title="Thấy ca khách sạn trước khi ký" line="Có tên chỗ đứng, người hướng dẫn và thư nhận." tint="rgba(14,116,144,0.8)" />
       </Sequence>
       <Sequence from={SCENE * 3} durationInFrames={SCENE}>
         <Shot src={photos.ward} kicker="Lao động" title="Hợp đồng đọc được" line="Lương, bảo hiểm, chỗ ở, ngày về. Không ký trên lời nói." tint="rgba(180,83,9,0.8)" />
